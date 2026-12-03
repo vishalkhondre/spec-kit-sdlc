@@ -6,6 +6,8 @@ Spec Kit SDLC is a community project for teams that use [GitHub Spec Kit](https:
 
 **Developer preview.** Try the extension, preset and [feature workflow](docs/commands.md#run-one-feature) from source. Try the [source bundle](docs/bundle.md) before a packaged release is available. Follow the [issue backlog](https://github.com/vishalkhondre/spec-kit-sdlc/issues) for progress.
 
+For an existing project, [record current behaviour](docs/onboarding.md) before writing a change request.
+
 ## The first experiment
 
 A reader asks to filter a reading list by unread books. We capture the intended outcome in a brief, link it to the feature specification and use the standard Spec Kit workflow to implement the change.

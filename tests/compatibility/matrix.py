@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 import brief
+import onboarding
 import readiness
 import verify
 from baseline import RELEASES
@@ -17,6 +18,7 @@ SCRIPTS = HERE.parents[1] / "extension/scripts"
 
 def offline(root):
     (root / ".specify").mkdir()
+    onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")
     verify.cases(root, SCRIPTS / "verify.py")
@@ -37,6 +39,7 @@ def matrix(root, versions):
         for name in ("baseline", "brief", "preset", "verify"):
             subprocess.run([sys.executable, HERE / f"{name}.py", version, "--cli", cli],
                            check=True)
+        subprocess.run([sys.executable, HERE / "onboarding.py", "--cli", cli], check=True)
         if version == "1.4.6":
             path = f"{cli.parent}{os.pathsep}{os.environ['PATH']}"
             for name in ("bundle", "workflow"):
