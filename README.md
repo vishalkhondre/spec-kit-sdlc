@@ -4,7 +4,7 @@ Spec Kit SDLC is a community project for teams that use [GitHub Spec Kit](https:
 
 [Documentation](https://vishalkhondre.github.io/spec-kit-sdlc/) · [Quickstart](docs/quickstart.md) · [Compatibility](docs/compatibility.md) · [Changelog](docs/changelog.md)
 
-**Developer preview.** Try the extension and preset from source. There is no published bundle yet. Follow the [issue backlog](https://github.com/vishalkhondre/spec-kit-sdlc/issues) for progress.
+**Developer preview.** Try the extension, preset and [feature workflow](docs/commands.md#run-one-feature) from source. There is no published bundle yet. Follow the [issue backlog](https://github.com/vishalkhondre/spec-kit-sdlc/issues) for progress.
 
 ## The first experiment
 

@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Run and resume one feature](commands.md#run-one-feature) with native Spec Kit commands and a QA evidence check. [Issue #7](https://github.com/vishalkhondre/spec-kit-sdlc/issues/7)
 - Create a brief without overwriting an existing one. [PR #27](https://github.com/vishalkhondre/spec-kit-sdlc/pull/27)
 - Link new feature specifications to the brief with an optional additive preset. [PR #28](https://github.com/vishalkhondre/spec-kit-sdlc/pull/28)
 - Compare the candidate feature and artifact digest with a version 1 QA decision. A different build requires fresh evidence. [PR #29](https://github.com/vishalkhondre/spec-kit-sdlc/pull/29)
