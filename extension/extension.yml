@@ -1,0 +1,15 @@
+schema_version: "1.0"
+extension:
+  id: sdlc
+  name: Spec Kit SDLC
+  version: "0.1.0"
+  description: "Capture a feature's intended outcome before creating a specification."
+  author: "Spec Kit SDLC contributors"
+  repository: https://github.com/vishalkhondre/spec-kit-sdlc
+requires:
+  speckit_version: ">=1.4.6,<1.5.0"
+provides:
+  commands:
+    - name: speckit.sdlc.brief
+      file: commands/speckit.sdlc.brief.md
+      description: "Create a project-owned delivery brief without changing branches."
