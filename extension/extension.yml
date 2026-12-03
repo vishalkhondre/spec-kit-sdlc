@@ -3,7 +3,7 @@ extension:
   id: sdlc
   name: Spec Kit SDLC
   version: "0.1.0"
-  description: "Capture a feature's intended outcome before creating a specification."
+  description: "Capture a delivery brief and match QA evidence to a candidate build."
   author: "Spec Kit SDLC contributors"
   repository: https://github.com/vishalkhondre/spec-kit-sdlc
 requires:
@@ -13,3 +13,6 @@ provides:
     - name: speckit.sdlc.brief
       file: commands/speckit.sdlc.brief.md
       description: "Create a project-owned delivery brief without changing branches."
+    - name: speckit.sdlc.verify
+      file: commands/speckit.sdlc.verify.md
+      description: "Match an independent candidate feature and digest to a QA record."
