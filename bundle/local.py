@@ -23,6 +23,7 @@ CONTENTS = {
     "extension": ["extension.yml", "commands/speckit.sdlc.brief.md",
                   "commands/speckit.sdlc.verify.md", "scripts/brief.py",
                   "commands/speckit.sdlc.release.md", "scripts/release.py",
+                  "commands/speckit.sdlc.learn.md", "scripts/learn.py",
                   "scripts/acceptance.py", "scripts/readiness.py", "scripts/verify.py"],
     "preset": ["preset.yml", "templates/brief-link.md"],
     "workflow": ["workflow.yml"],

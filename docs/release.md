@@ -18,7 +18,7 @@ python extension/scripts/release.py --feature unread \
 
 Expect exit 0, `ready_for_owner_review` and an empty list of blockers. Change only the target to `reading-list-test`. Expect exit 1 and `target_missing_or_mismatched`. The approved plan covers only the original target.
 
-In a consuming project, use `.specify/extensions/sdlc/scripts/release.py` from extension 0.4.0. Supply the candidate feature and SHA-256 digest from the build system and the intended target from the project owner. Use the original evidence files from the relevant systems. Keep the existing feature workflow's QA check separate.
+In a consuming project, use `.specify/extensions/sdlc/scripts/release.py` from extension 0.5.0. Supply the candidate feature and SHA-256 digest from the build system and the intended target from the project owner. Use the original evidence files from the relevant systems. Keep the existing feature workflow's QA check separate.
 
 ## Resolve blockers
 

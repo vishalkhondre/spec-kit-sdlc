@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / "bundle/local.py"
 MANAGED = (".specify/extensions/sdlc", ".specify/presets/sdlc-brief",
            ".specify/workflows/sdlc-feature", ".github/skills/speckit-sdlc-brief",
-           ".github/skills/speckit-sdlc-verify", ".github/skills/speckit-sdlc-release")
+           ".github/skills/speckit-sdlc-verify", ".github/skills/speckit-sdlc-release",
+           ".github/skills/speckit-sdlc-learn")
 REGISTRIES = {".specify/.workflow-install.lock", ".specify/bundle-records.json", ".specify/extensions.yml",
               ".specify/extensions/.registry", ".specify/presets/.registry",
               ".specify/workflows/workflow-registry.json"}

@@ -68,7 +68,18 @@ def example():
                 raise ValueError(result.stdout)
         if not (project / "briefs/unread.md").is_file():
             raise ValueError("Missing example brief")
-    print("Brief, approved build and rejected build passed")
+        outcomes = (ROOT / "docs/outcomes.md").read_text(encoding="utf-8")
+        command = re.search(r"```bash\n(.*?)\n```", outcomes, re.S).group(1)
+        (project / "toolkit").symlink_to(ROOT, target_is_directory=True)
+        result = subprocess.run(["bash", "-eu", "-c", 'work="$PWD"\n' + command],
+                                cwd=project, capture_output=True, text=True, check=True)
+        reports = [json.loads(line) for line in result.stdout.splitlines()]
+        if [r["status"] for r in reports] != ["met", "follow_up_required"]:
+            raise ValueError(reports)
+        for report in reports:
+            if not (project / report["path"]).is_file():
+                raise ValueError(report)
+    print("Brief, QA examples and both production observations passed")
 
 
 def decisions():

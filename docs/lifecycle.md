@@ -26,4 +26,4 @@ Select a stage to see who acts, what they need and what they pass on. The exampl
     The release owner [reviews the candidate, approvals, target and rollback plan](release.md) before deciding whether to deploy. Record the deployed digest and run a smoke test. The verification command never deploys code.
 
 ??? example "6 · Learn — Did the change help?"
-    The product owner compares observed results with the brief. If readers still cannot find their next book, capture what went wrong and link a follow-up issue to the original brief.
+    The product owner [compares production results with the brief](outcomes.md) and records missing evidence explicitly. If readers still cannot find their next book, capture what went wrong and link a follow-up issue to the original brief.

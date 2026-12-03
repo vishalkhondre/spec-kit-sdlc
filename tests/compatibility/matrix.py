@@ -11,6 +11,7 @@ import brief
 import onboarding
 import readiness
 import release
+import learn
 import verify
 from baseline import RELEASES
 
@@ -22,6 +23,7 @@ def offline(root):
     (root / ".specify").mkdir()
     acceptance.cases(root, SCRIPTS / "acceptance.py")
     release.cases(root, SCRIPTS / "release.py")
+    learn.cases(root, SCRIPTS / "learn.py")
     onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")

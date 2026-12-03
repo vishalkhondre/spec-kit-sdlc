@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "feature": "unread",
+  "observation": "regression",
+  "deployment": "deploy-42",
+  "target": "reading-list-production",
+  "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "owner": "Reading team",
+  "measure": "Every unread title appears once and no finished titles appear",
+  "smoke": [
+    {
+      "name": "Restored list",
+      "status": "fail",
+      "evidence": "smoke-43 displayed a finished book"
+    }
+  ],
+  "health": [
+    {
+      "name": "Filter errors",
+      "status": "degraded",
+      "evidence": "monitor-43 recorded 8 errors in 30 minutes"
+    }
+  ],
+  "observed": "One restored list included a finished title.",
+  "verdict": "missed",
+  "follow_up": {
+    "reference": "READ-43",
+    "action": "Reproduce the restored-list defect and add a regression test.",
+    "owner": "Reading team"
+  }
+}

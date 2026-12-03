@@ -15,7 +15,7 @@ QA approves qa-18 for build B. A product owner then tries the corrected behaviou
 
 ## Run the example
 
-From the toolkit root, use Python 3.12 and the fictional records below. The installed helper lives at `.specify/extensions/sdlc/scripts/acceptance.py` in extension 0.4.0.
+From the toolkit root, use Python 3.12 and the fictional records below. The installed helper lives at `.specify/extensions/sdlc/scripts/acceptance.py` in extension 0.5.0.
 
 ```bash
 records=docs/examples/acceptance

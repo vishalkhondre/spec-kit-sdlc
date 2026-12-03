@@ -7,6 +7,7 @@ Install the extension and preset from source using the [quickstart](quickstart.m
 | `speckit.sdlc.brief` | `speckit-sdlc-brief` | Creates a project-owned file under `briefs/` |
 | `speckit.sdlc.verify` | `speckit-sdlc-verify` | Reads evidence and returns JSON |
 | `speckit.sdlc.release` | `speckit-sdlc-release` | [Checks release evidence and rollback readiness](release.md) without deploying |
+| `speckit.sdlc.learn` | `speckit-sdlc-learn` | [Saves production evidence](outcomes.md) beside the original brief |
 
 ## Create a brief
 
