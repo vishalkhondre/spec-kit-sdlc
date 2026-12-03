@@ -10,18 +10,7 @@ from baseline import RELEASES, create, run, snapshot
 EXT = Path(__file__).resolve().parents[2] / "extension"
 
 
-def check(root, cli, version):
-    before = create(root, cli, version)
-    run(root, cli, "extension", "add", "--dev", str(EXT))
-    installed = snapshot(root)
-    allowed = {".specify/extensions.yml", ".specify/extensions/.registry"}
-    before["edited"] = sorted(set(before["edited"]) | allowed)
-    if installed != before:
-        raise ValueError("Install changed files beyond the two extension registries")
-    script = ".specify/extensions/sdlc/scripts/brief.py"
-    skill = root / ".github/skills/speckit-sdlc-brief/SKILL.md"
-    if script not in skill.read_text():
-        raise ValueError("Copilot skill does not reference the installed helper")
+def cases(root, script):
     args = ["--owner", "Reading team", "--problem", "Long list", "--outcome",
             "Find unread titles", "--scope", "Local only", "--measure", "No finished titles"]
     command = [sys.executable, script]
@@ -38,7 +27,24 @@ def check(root, cli, version):
     for slug, options in [("../elsewhere", args), ("blank", args[:-1] + [" "])]:
         if subprocess.run([*command, slug, *options], cwd=root, capture_output=True).returncode != 2:
             raise ValueError("Invalid brief accepted")
-    if list(path.parent.iterdir()) != [path] or snapshot(root) != before:
+    if list(path.parent.iterdir()) != [path]:
+        raise ValueError("Unexpected brief files")
+
+
+def check(root, cli, version):
+    before = create(root, cli, version)
+    run(root, cli, "extension", "add", "--dev", str(EXT))
+    installed = snapshot(root)
+    allowed = {".specify/extensions.yml", ".specify/extensions/.registry"}
+    before["edited"] = sorted(set(before["edited"]) | allowed)
+    if installed != before:
+        raise ValueError("Install changed files beyond the two extension registries")
+    script = ".specify/extensions/sdlc/scripts/brief.py"
+    skill = root / ".github/skills/speckit-sdlc-brief/SKILL.md"
+    if script not in skill.read_text():
+        raise ValueError("Copilot skill does not reference the installed helper")
+    cases(root, script)
+    if snapshot(root) != before:
         raise ValueError("Unexpected changes to briefs or existing work")
     print("PASS", version, "registration, content, retries, validation, branches and project files")
 
