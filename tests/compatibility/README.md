@@ -28,3 +28,5 @@ The fixture explicitly initialises Git, uses the bundled Git extension to create
 For a negative control, select 1.4.7 with the 1.4.6 executable. Expect a version error. Investigate any unexpected hash change before updating the reference.
 
 These checks cover Copilot scaffolding on Linux with Bash. They do not run an AI client, exercise a delivery bundle or establish upgrade compatibility.
+
+Run `python tests/compatibility/workflow.py` with Spec Kit 1.4.6 on PATH on Linux. A temporary Copilot stand-in logs dispatch and invokes the bundled Git and feature scripts. The real workflow engine handles failure and resume. The fixture checks branch and directory counts, pending edits and missing or mismatched evidence. It does not generate a plan or implementation with a live client.

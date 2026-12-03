@@ -36,3 +36,26 @@ Run the [build comparison](quickstart.md#3-check-the-approved-build) with `--fea
 | `unsupported_version` or an `invalid_*` reason | Compare the input with the [version 1 contract](evidence.md). |
 
 Fail the check if the helper exits unsuccessfully or returns no usable result. A missing result conveys no approval.
+
+## Run one feature
+
+After [creating the brief](quickstart.md#2-write-a-brief), start from a clean, committed sandbox with the Git extension, the SDLC extension and a configured Copilot CLI. Review the brief first. Spec Kit 1.4.6 dispatches Copilot with automatic tool approval (`--yolo`). Use an isolated project with no sensitive data. The workflow uses Bash-compatible shell syntax.
+
+```bash
+unset SDLC_DIGEST SDLC_QA
+specify workflow run "$work/toolkit/workflow/workflow.yml" -i feature=unread --json
+```
+
+Keep the run ID. The workflow checks for a nonempty brief and asks native specify to link it. Native plan, tasks, implement and converge follow. Git feature creation belongs to Spec Kit. If a step fails, inspect the existing feature context and fix the cause before resuming. Avoid starting a second run for the feature.
+
+With no build evidence, expect a failed verify step. Check the brief link and implementation, then obtain the immutable digest from your build and a separate [QA record](evidence.md) using the brief ID as the feature. For a fictional retry with build A, use the quickstart's qa.json and replace RUN_ID below.
+
+```bash
+export SDLC_DIGEST=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+export SDLC_QA="$PWD/qa.json"
+specify workflow resume RUN_ID --json
+```
+
+If the digest differs, retain the original record and point SDLC_QA at the correct decision for the candidate. Resume the same run on the same branch. A successful comparison does not authorise deployment.
+
+The [compatibility fixture](https://github.com/vishalkhondre/spec-kit-sdlc/blob/main/tests/compatibility/workflow.py) exercises the workflow engine with simulated Copilot dispatch. Live agent behaviour remains unverified.

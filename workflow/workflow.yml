@@ -1,0 +1,52 @@
+schema_version: "1.0"
+workflow:
+  id: sdlc-feature
+  name: SDLC feature
+  version: "0.1.0"
+  author: Spec Kit SDLC contributors
+  description: Develop one brief with native commands and check the candidate against QA.
+requires:
+  speckit_version: ">=1.4.6,<1.5.0"
+  integrations:
+    any: [copilot]
+inputs:
+  feature:
+    type: string
+    required: true
+    prompt: Existing delivery brief ID
+steps:
+  - id: brief
+    type: shell
+    env:
+      BRIEF_ID: "{{ inputs.feature }}"
+    run: >-
+      python -c 'import os,re,pathlib,sys;
+      key=os.environ["BRIEF_ID"];
+      sys.exit(0 if len(key)<=64 and re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*",key)
+      and pathlib.Path("briefs",key+".md").is_file() and pathlib.Path("briefs",key+".md").read_text().strip()
+      else "Supply a valid, nonempty delivery brief and resume")'
+  - id: specify
+    command: speckit.specify
+    integration: copilot
+    input:
+      args: "Use briefs/{{ inputs.feature }}.md. Link it in the specification. Use native Git feature creation once. Reuse existing feature context on retry."
+  - id: plan
+    command: speckit.plan
+    integration: copilot
+  - id: tasks
+    command: speckit.tasks
+    integration: copilot
+  - id: implement
+    command: speckit.implement
+    integration: copilot
+  - id: converge
+    command: speckit.converge
+    integration: copilot
+  - id: verify
+    type: shell
+    env:
+      BRIEF_ID: "{{ inputs.feature }}"
+    run: >-
+      python .specify/extensions/sdlc/scripts/verify.py
+      --feature "$BRIEF_ID" --digest "$SDLC_DIGEST" --evidence "$SDLC_QA"
+      || { echo "Check the candidate digest and QA record, then resume this run." >&2; exit 1; }
