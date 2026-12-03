@@ -20,6 +20,38 @@ The first checks exercise two fresh installations on Linux using Bash, Python 3.
 
 On v1.4.6, [bundle installation](bundle.md), repeat installation, same-version refresh and removal passed in clean and existing projects. File counts before installation, after installation and after removal were 55 → 65 → 55 and 70 → 73 → 70. Original content hashes matched, including a pending specification edit and an independently installed extension with a local change. Counts exclude Git internals, registries, the workflow lock, caches and backups. The test checks bundle removal and extension ownership separately. A changed component pin failed before installation.
 
+## Upgrade and rollback
+
+The reading-list feature survived a CLI change and a separate Copilot integration refresh. The refreshed project retained its Git extension. A clean installation of the newer CLI selected a newer Git extension.
+
+| Project | CLI | Copilot manifest | Git extension | Generated skills | Result |
+| --- | --- | --- | --- | --- | --- |
+| Fresh A | 1.4.6 | 1.4.6 | 1.0.9 | 16 | Baseline |
+| Fresh B | 1.4.7 | 1.4.7 | 1.0.10 | 16 | Comparison |
+| A with B executable only | 1.4.7 | 1.4.6 | 1.0.9 | 16 | Project unchanged |
+| A after Copilot refresh | 1.4.7 | 1.4.7 | 1.0.9 | 16 | Five Git skills differ from B |
+| Restored A | 1.4.6 | 1.4.6 | 1.0.9 | 16 | Saved file hashes restored |
+
+All rows use the same [source bundle](bundle.md) from toolkit commit [da768c7](https://github.com/vishalkhondre/spec-kit-sdlc/commit/da768c7eea87c6e284c0c8bdfcad3add307e9903). The bundle, extension, preset and workflow are each 0.1.0. Testing used Python 3.12 on Linux with Bash, OpenSSL 3 and PyYAML 6.0.3.
+
+The refresh changed nine native skills from A (analyze, checklist, clarify, constitution, converge, implement, plan, specify and tasks). Compared with fresh B, only the Git skills for commit, feature, initialize, remote and validate differed. Both SDLC skills and the three installed component trees retained their hashes. The constitution, implementation, plan, pending task and edited specification matched across the projects. Git retained main and the active 001-unread branch, with one feature directory. The installed verifier accepted build A and rejected the changed digest in both fresh projects, after refresh and after restore.
+
+### Reproduce the comparison
+
+From the toolkit root, use Python with PyYAML and the two isolated [CLI environments](https://github.com/vishalkhondre/spec-kit-sdlc/blob/main/tests/compatibility/README.md). The upstream commits are [0595db9](https://github.com/github/spec-kit/commit/0595db95189247d4b8fc913c3a9acb2346d15fd1) and [d368e78](https://github.com/github/spec-kit/commit/d368e78c2a790f0312b09ec599edde34404a1b1d).
+
+```bash
+python tests/compatibility/upgrade.py "$work/a/bin/specify" "$work/b/bin/specify"
+```
+
+The fixture creates temporary projects and installs each bundle with the corresponding CLI on PATH. In a copy of A it runs `"$work/b/bin/specify" version` and checks the saved project before running `"$work/b/bin/specify" integration upgrade copilot`. Compare the resulting files with fresh B before accepting the change. The CLI switch alone leaves the integration untouched.
+
+### Conflict and recovery
+
+In a separate copy, editing `.github/skills/speckit-plan/SKILL.md` made the refresh exit unsuccessfully and identify that file. The local edit survived. Review the change manually before retrying. Avoid forcing a refresh.
+
+If an operation stops after changing some files, set the affected tree aside, retain its diagnostics and recover any new user edits separately. Restore the complete pre-upgrade copy, including Git metadata, untracked files and Spec Kit registries, at the working path. Select the original CLI, compare hashes, inspect `specify bundle list` and check the active branch and pending work before resuming. The fixture rehearses this restore after a successful refresh and rechecks the reading filter. It does not inject a mid-write crash.
+
 ## Limits
 
-Fresh installations do not establish that an upgrade will preserve work in progress. The [upgrade rehearsal](https://github.com/vishalkhondre/spec-kit-sdlc/issues/9) will compare a clean candidate with an upgraded project and test rollback. Other clients, operating systems and release combinations remain unverified.
+The rehearsal covers CLI and integration files, local Git operations and fictional QA records. Live Copilot sessions, a Git extension upgrade in place, other platforms and other version combinations remain unverified.

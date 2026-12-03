@@ -46,4 +46,4 @@ specify bundle list
 
 Removal should retain independently installed components and project work. Compare the inventory with your snapshot. Registries, caches, backups and a workflow lock can remain. If validation fails, correct the source or version mismatch before retrying. If installation or refresh fails partway, restore the saved copy before retrying. These operations can partially apply.
 
-The [compatibility checks](compatibility.md) cover same-version refresh. An upgrade across versions remains a separate test.
+The [compatibility checks](compatibility.md) cover same-version refresh. See the [upgrade and rollback matrix](compatibility.md#upgrade-and-rollback) for the separate CLI change.

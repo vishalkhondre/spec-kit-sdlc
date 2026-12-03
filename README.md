@@ -12,7 +12,7 @@ A reader asks to filter a reading list by unread books. We capture the intended 
 
 QA approves build A. A later change produces build B. Can the team tell which build was tested before it releases anything? The verification step accepts the approval for A only when A is the candidate. A missing record or a different artifact digest must stop the check and explain why.
 
-We will also upgrade Spec Kit halfway through the feature, finish the work and rehearse rollback. The test must preserve the project's constitution, edits and feature history without manual repairs. We will publish the exact combinations we test.
+The [upgrade rehearsal](docs/compatibility.md#upgrade-and-rollback) preserved pending work through a CLI change, Copilot refresh and rollback. The Git extension stayed at its installed version.
 
 ## Scope
 
