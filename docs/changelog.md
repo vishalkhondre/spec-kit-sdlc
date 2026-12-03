@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- Compare [fresh, upgraded and restored projects](compatibility.md#upgrade-and-rollback) with a pending feature. [Issue #9](https://github.com/vishalkhondre/spec-kit-sdlc/issues/9)
 - [Install, refresh and remove the source bundle](bundle.md) with separately pinned components. [Issue #8](https://github.com/vishalkhondre/spec-kit-sdlc/issues/8)
 - [Run and resume one feature](commands.md#run-one-feature) with native Spec Kit commands and a QA evidence check. [Issue #7](https://github.com/vishalkhondre/spec-kit-sdlc/issues/7)
 - Create a brief without overwriting an existing one. [PR #27](https://github.com/vishalkhondre/spec-kit-sdlc/pull/27)
