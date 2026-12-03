@@ -1,0 +1,23 @@
+schema_version: "1.0"
+bundle:
+  id: sdlc
+  name: Spec Kit SDLC
+  version: "0.1.0"
+  role: developer
+  description: Delivery briefs, feature links and a resumable verification workflow.
+  author: Spec Kit SDLC contributors
+  license: NOASSERTION
+requires:
+  speckit_version: ">=1.4.6,<1.5.0"
+provides:
+  extensions:
+    - id: sdlc
+      version: "0.1.0"
+  presets:
+    - id: sdlc-brief
+      version: "0.1.0"
+      priority: 20
+      strategy: append
+  workflows:
+    - id: sdlc-feature
+      version: "0.1.0"

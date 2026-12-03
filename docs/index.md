@@ -18,7 +18,7 @@ A reader wants a filter that hides finished books. QA tests the change in build 
 
 **Build B needs its own evidence.** Spec Kit SDLC adds a short brief, a link from the feature specification and a check that compares the release candidate with the build QA accepted.
 
-[GitHub Spec Kit](https://github.com/github/spec-kit) still manages the feature branch, specification, plan, tasks and implementation. You can try the additional commands from source. There is no published bundle yet.
+[GitHub Spec Kit](https://github.com/github/spec-kit) still manages the feature branch, specification, plan, tasks and implementation. You can try the additional commands from source. You can also [install the source bundle](bundle.md).
 
 ## Choose a starting point
 
