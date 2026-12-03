@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "feature": "unread",
+  "observation": "initial",
+  "deployment": "deploy-42",
+  "target": "reading-list-production",
+  "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "owner": "Reading team",
+  "measure": "Every unread title appears once and no finished titles appear",
+  "smoke": [
+    {
+      "name": "Mixed list",
+      "status": "pass",
+      "evidence": "smoke-42 showed two unread titles once each"
+    }
+  ],
+  "health": [
+    {
+      "name": "Filter errors",
+      "status": "healthy",
+      "evidence": "monitor-42 recorded zero errors in 30 minutes"
+    }
+  ],
+  "observed": "All 12 sample lists matched the expected unread titles without duplicates.",
+  "verdict": "met",
+  "follow_up": null
+}

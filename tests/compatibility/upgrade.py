@@ -28,7 +28,7 @@ def state(root):
     assert "specs/001-unread/spec.md" in edited
     assert list((root / "specs").iterdir()) == [root / "specs/001-unread"]
     skills = hashes(root, ".github/skills/*/SKILL.md")
-    for key in ("specify", "plan", "tasks", "implement", "converge", "sdlc-brief", "sdlc-verify", "sdlc-release"):
+    for key in ("specify", "plan", "tasks", "implement", "converge", "sdlc-brief", "sdlc-verify", "sdlc-release", "sdlc-learn"):
         assert f".github/skills/speckit-{key}/SKILL.md" in skills
     integration = json.loads((root / MANIFEST).read_text())["version"]
     bundle = {}
@@ -78,7 +78,7 @@ def rehearse(tmp, a, b):
     assert (first[4], second[4], upgraded[4]) == ("1.0.9", "1.0.10", "1.0.9")
     assert "sdlc" in run(work, b, "bundle", "list")
     assert first[1].keys() == upgraded[1].keys() == second[1].keys()
-    assert len(upgraded[1]) == 17
+    assert len(upgraded[1]) == 18
     print("Skill counts A, B, upgraded:", *[len(s[1]) for s in (first, second, upgraded)])
     for name, reference in (("A", first), ("B", second)):
         changed = {k for k in upgraded[1] if upgraded[1][k] != reference[1][k]}

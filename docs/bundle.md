@@ -4,7 +4,7 @@ Use a trusted checkout and an isolated copy of your application. The bundle inst
 
 ## Prepare a sandbox
 
-The tested combination uses Linux, Bash, Python 3.12, Git, OpenSSL 3 and uv. The CLI is pinned separately to Spec Kit v1.4.6. The [bundle manifest](https://github.com/vishalkhondre/spec-kit-sdlc/blob/main/bundle/bundle.yml) pins the bundle and extension to 0.4.0, the workflow to 0.2.0 and the preset to 0.1.0. For an existing installation, refresh in a copy and confirm the [readiness helper](commands.md#check-feature-readiness) is present before adopting the new workflow. Independently owned components require separate review. These are development versions. Record the toolkit commit to reproduce your checkout.
+The tested combination uses Linux, Bash, Python 3.12, Git, OpenSSL 3 and uv. The CLI is pinned separately to Spec Kit v1.4.6. The [bundle manifest](https://github.com/vishalkhondre/spec-kit-sdlc/blob/main/bundle/bundle.yml) pins the bundle and extension to 0.5.0, the workflow to 0.2.0 and the preset to 0.1.0. For an existing installation, refresh in a copy and confirm the [readiness helper](commands.md#check-feature-readiness) is present before adopting the new workflow. Independently owned components require separate review. These are development versions. Record the toolkit commit to reproduce your checkout.
 
 ```bash
 work=$(mktemp -d)

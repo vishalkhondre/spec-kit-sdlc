@@ -53,6 +53,7 @@ nav:
   - QA evidence: evidence.md
   - Functional QA and UAT: acceptance.md
   - Release readiness: release.md
+  - Production outcomes: outcomes.md
   - Compatibility: compatibility.md
   - Architecture: architecture.md
   - Roadmap: roadmap.md
