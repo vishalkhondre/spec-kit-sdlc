@@ -1,0 +1,17 @@
+{
+  "active": "001-unread",
+  "branches": [
+    "001-unread",
+    "main"
+  ],
+  "edited": [
+    "specs/001-unread/spec.md"
+  ],
+  "files": {
+    ".specify/memory/constitution.md": "390dee40a755958905afc31693deae8eddd4ea3ad14540065ad3ff948a97b3e3",
+    "reading.py": "0f4df3a458bd43f554b096d80fec97d740ba5a33ef8a57729a85b8e043831c99",
+    "specs/001-unread/plan.md": "204b9a78f1df7b71fe19ab484c2f2f2b6f1d3f2bb416b4ec556f8658cce50cbe",
+    "specs/001-unread/spec.md": "33c71b577fda3a306ff4d17349915a6fd2a93553cf6a81122e33745f8ab79e6c",
+    "specs/001-unread/tasks.md": "6d593b5b1da7d3ffe4b07ecd39f589671b2d6db79fae9411635752a41e81ec86"
+  }
+}
