@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 import acceptance
+import release
 from baseline import RELEASES, create, run, snapshot
 
 EXT = Path(__file__).resolve().parents[2] / "extension"
@@ -60,6 +61,10 @@ def check(root, cli, version):
     before = snapshot(root)
     cases(root, script)
     acceptance.cases(root, ".specify/extensions/sdlc/scripts/acceptance.py")
+    release_script = ".specify/extensions/sdlc/scripts/release.py"
+    if release_script not in (root / ".github/skills/speckit-sdlc-release/SKILL.md").read_text():
+        raise ValueError("Missing release skill or installed helper reference")
+    release.cases(root, release_script)
     if snapshot(root) != before:
         raise ValueError("Unexpected project changes")
     print("PASS", version, "15 QA evidence cases")

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "feature": "unread",
+  "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "target": "reading-list-production",
+  "owner": "Reading list release owner",
+  "decision": "approved",
+  "rollback": {
+    "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "trigger": "The reading list fails its production smoke test.",
+    "procedure": "The release owner restores the previous known-good artifact on the same target.",
+    "verification": "Open an existing list and confirm that saved titles and reading status are intact."
+  }
+}
