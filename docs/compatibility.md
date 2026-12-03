@@ -2,14 +2,14 @@
 
 The first checks exercise two fresh installations on Linux using Bash, Python 3.12 and Git. The Copilot column identifies the generated integration manifest. No live model session was used.
 
-| Spec Kit CLI | Copilot manifest | Git extension | Baseline, brief, preset and verification |
+| Spec Kit CLI | Copilot manifest | Git extension | Baseline, onboarding, brief, preset and verification |
 | --- | --- | --- | --- |
 | v1.4.6 | 1.4.6 | 1.0.9 | Passed |
 | v1.4.7 | 1.4.7 | 1.0.10 | Passed |
 
 ## Run compatibility checks
 
-From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including brief retries, required and advisory decisions, invalid input and 15 QA cases. They need no Spec Kit installation or package downloads.
+From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including onboarding reruns, brief retries, required and advisory decisions, invalid input and 15 QA cases. They need no Spec Kit installation or package downloads.
 
 ```bash
 python3 -B tests/compatibility/matrix.py offline
@@ -19,8 +19,8 @@ The [Compatibility workflow](https://github.com/vishalkhondre/spec-kit-sdlc/acti
 
 | Selection | Coverage |
 | --- | --- |
-| 1.4.6 | Baseline, brief, preset, verification, bundle lifecycle and simulated Copilot workflow |
-| 1.4.7 | Baseline, brief, preset and verification |
+| 1.4.6 | Baseline, onboarding, brief, preset, verification, bundle lifecycle and simulated Copilot workflow |
+| 1.4.7 | Baseline, onboarding, brief, preset and verification |
 | all | Both rows and the [upgrade and recovery rehearsal](#upgrade-and-rollback) |
 
 To reproduce the manual run locally, use Linux, Bash, Git, OpenSSL 3 and Python 3.12. Start in a disposable environment with uv 0.13.9 and PyYAML 6.0.3. The runner downloads the pinned CLI sources and dependencies into temporary environments. It leaves existing Spec Kit installations alone. Package caches may persist.

@@ -1,0 +1,13 @@
+schema_version: "1.0"
+workflow:
+  id: sdlc-onboard
+  name: Record existing behaviour
+  version: "0.1.0"
+  author: Spec Kit SDLC contributors
+  description: Check project source references and create an inventory once.
+requires:
+  speckit_version: ">=1.4.6,<1.5.0"
+steps:
+  - id: inventory
+    type: shell
+    run: python "$SPECKIT_WORKFLOW_DIR/inventory.py"
