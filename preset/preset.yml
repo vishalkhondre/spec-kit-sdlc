@@ -1,0 +1,17 @@
+schema_version: "1.0"
+preset:
+  id: sdlc-brief
+  name: Delivery brief link
+  version: "0.1.0"
+  description: "Link a native feature specification to its project-owned brief."
+  author: "Spec Kit SDLC contributors"
+  repository: https://github.com/vishalkhondre/spec-kit-sdlc
+requires:
+  speckit_version: ">=1.4.6,<1.5.0"
+provides:
+  templates:
+    - type: template
+      name: spec-template
+      file: templates/brief-link.md
+      description: "Link the accepted delivery brief."
+      strategy: append
