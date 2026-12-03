@@ -37,6 +37,44 @@ Run the [build comparison](quickstart.md#3-check-the-approved-build) with `--fea
 
 Fail the check if the helper exits unsuccessfully or returns no usable result. A missing result conveys no approval.
 
+## Check feature readiness
+
+After native tasks and before implementation, review the acceptance criteria with the people responsible for them. Record each open choice under a stable ID in `decisions/<brief-id>.json`. Keep this file with the project. For example, if AC-2 requires an empty result but leaves its display unspecified, save this as `decisions/unread.json`.
+
+```json
+{
+  "version": 1,
+  "feature": "unread",
+  "questions": {
+    "empty": {
+      "criterion": "AC-2",
+      "question": "What should readers see when all books are finished?",
+      "owner": "Product owner",
+      "alternatives": ["Show a message", "Show an empty list"],
+      "required": true
+    },
+    "tone": {
+      "criterion": "AC-2",
+      "question": "Which tone should the message use?",
+      "owner": "Content designer",
+      "alternatives": ["Neutral", "Friendly"],
+      "required": false
+    }
+  },
+  "decisions": {}
+}
+```
+
+Run the installed helper from the project root to see the questions and owners.
+
+```bash
+python .specify/extensions/sdlc/scripts/readiness.py unread
+```
+
+Expect exit 1 and `pending`. Take the empty-state question to the product owner. If they select the message, replace the last field with `"decisions": {"empty": "Show a message"}`. Run the helper again. Expect exit 0 and `ready`, with tone still listed under `advisory`. Align the spec and tasks with the decision before running `specify workflow resume RUN_ID --json`.
+
+A missing file, missing required answer or null required answer stays pending regardless of age. Invalid records stop the check. Use the exact alternative text. If review finds no open questions, record empty objects for both questions and decisions. The checker reads the declared questions only. Reviewers must confirm criterion coverage and who made each decision. It sends no messages and cannot authenticate a decision.
+
 ## Run one feature
 
 After [creating the brief](quickstart.md#2-write-a-brief), start from a clean, committed sandbox with the Git extension, the SDLC extension and a configured Copilot CLI. Review the brief first. Spec Kit 1.4.6 dispatches Copilot with automatic tool approval (`--yolo`). Use an isolated project with no sensitive data. The workflow uses Bash-compatible shell syntax.
@@ -46,7 +84,7 @@ unset SDLC_DIGEST SDLC_QA
 specify workflow run "$work/toolkit/workflow/workflow.yml" -i feature=unread --json
 ```
 
-Keep the run ID. The workflow checks for a nonempty brief and asks native specify to link it. Native plan, tasks, implement and converge follow. Git feature creation belongs to Spec Kit. If a step fails, inspect the existing feature context and fix the cause before resuming. Avoid starting a second run for the feature.
+Keep the run ID. The workflow checks for a nonempty brief and asks native specify to link it. After native plan and tasks, the workflow stops for [required decisions](#check-feature-readiness) before implement and converge. Use the 0.2.0 extension and workflow together. Earlier workflow runs retain their original steps. Git feature creation belongs to Spec Kit. If a step fails, inspect the existing feature context and fix the cause before resuming. Avoid starting a second run for the feature.
 
 With no build evidence, expect a failed verify step. Check the brief link and implementation, then obtain the immutable digest from your build and a separate [QA record](evidence.md) using the brief ID as the feature. For a fictional retry with build A, use the quickstart's qa.json and replace RUN_ID below.
 

@@ -13,7 +13,7 @@ Select a stage to see who acts, what they need and what they pass on. The exampl
     **Output** — A linked feature specification with acceptance scenarios.
 
 ??? example "3 · Plan and build — What remains unfinished?"
-    Engineering uses the native plan, tasks, implementation and convergence steps. The [compatibility fixture](compatibility.md) deliberately leaves the display control unfinished. A working filter alone does not complete this feature.
+    Engineering prepares the plan and tasks. [Check required decisions](commands.md#check-feature-readiness) with their owners before implementation and convergence. Optional questions remain visible. The [compatibility fixture](compatibility.md) deliberately leaves the display control unfinished. A working filter alone does not complete this feature.
 
     **Output** — Reviewed code, tests and a candidate artifact with a digest.
 

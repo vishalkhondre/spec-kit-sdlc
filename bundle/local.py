@@ -21,7 +21,8 @@ CATALOGS = {"extension": "SPECKIT_CATALOG_URL", "preset": "SPECKIT_PRESET_CATALO
 
 CONTENTS = {
     "extension": ["extension.yml", "commands/speckit.sdlc.brief.md",
-                  "commands/speckit.sdlc.verify.md", "scripts/brief.py", "scripts/verify.py"],
+                  "commands/speckit.sdlc.verify.md", "scripts/brief.py",
+                  "scripts/readiness.py", "scripts/verify.py"],
     "preset": ["preset.yml", "templates/brief-link.md"],
     "workflow": ["workflow.yml"],
 }

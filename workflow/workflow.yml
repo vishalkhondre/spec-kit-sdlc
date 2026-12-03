@@ -2,7 +2,7 @@ schema_version: "1.0"
 workflow:
   id: sdlc-feature
   name: SDLC feature
-  version: "0.1.0"
+  version: "0.2.0"
   author: Spec Kit SDLC contributors
   description: Develop one brief with native commands and check the candidate against QA.
 requires:
@@ -36,6 +36,13 @@ steps:
   - id: tasks
     command: speckit.tasks
     integration: copilot
+  - id: readiness
+    type: shell
+    env:
+      BRIEF_ID: "{{ inputs.feature }}"
+    run: >-
+      python .specify/extensions/sdlc/scripts/readiness.py "$BRIEF_ID"
+      || { echo "Review decisions with their owners and resume this run." >&2; exit 1; }
   - id: implement
     command: speckit.implement
     integration: copilot
