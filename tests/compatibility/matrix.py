@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 import brief
+import readiness
 import verify
 from baseline import RELEASES
 
@@ -17,8 +18,9 @@ SCRIPTS = HERE.parents[1] / "extension/scripts"
 def offline(root):
     (root / ".specify").mkdir()
     brief.cases(root, SCRIPTS / "brief.py")
+    readiness.cases(root, SCRIPTS / "readiness.py")
     verify.cases(root, SCRIPTS / "verify.py")
-    print("PASS offline brief and QA checks")
+    print("PASS offline brief, readiness and QA checks")
 
 
 def matrix(root, versions):

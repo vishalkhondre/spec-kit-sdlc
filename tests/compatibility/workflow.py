@@ -47,6 +47,18 @@ echo done
     run(root, "python", ".specify/extensions/sdlc/scripts/brief.py", "unread",
         "--owner", "Readers", "--problem", "Long list", "--outcome", "Find books",
         "--scope", "Local", "--measure", "All unread books visible")
+    decisions = root / "decisions/unread.json"
+    decisions.parent.mkdir()
+    question = dict(criterion="AC-2", question="What if none remain?", owner="Product",
+                    alternatives=["Show a message", "Hide the list"], required=True)
+    review = dict(version=1, feature="unread", questions={"empty": question}, decisions={})
+    if retry:
+        decisions.write_text(json.dumps(review))
+        state = execute("resume", blocked["run_id"])
+        assert state["status"] == "failed" and state["current_step_id"] == "readiness", state
+        assert "/speckit-implement" not in (root / "calls").read_text()
+    review["decisions"]["empty"] = "Show a message"
+    decisions.write_text(json.dumps(review))
     qa = root / "qa.json"
     record = dict(version=1, feature="unread", digest=DIGEST, decision="approved", test_run="qa-17")
     if retry:

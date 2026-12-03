@@ -71,6 +71,29 @@ def example():
     print("Brief, approved build and rejected build passed")
 
 
+def decisions():
+    guide = (ROOT / "docs/commands.md").read_text(encoding="utf-8")
+    section = guide.split("## Check feature readiness", 1)[1].split("\n## ", 1)[0]
+    review = json.loads(re.search(r"```json\n(.*?)\n```", section, re.S).group(1))
+    command = re.search(r"```bash\n(.*?)\n```", section, re.S).group(1)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        shutil.copytree(ROOT / "extension", root / ".specify/extensions/sdlc")
+        path = root / "decisions/unread.json"
+        path.parent.mkdir()
+        for code, status in [(1, "pending"), (0, "ready")]:
+            path.write_text(json.dumps(review))
+            result = subprocess.run(["bash", "-eu", "-c", command], cwd=root,
+                                    capture_output=True, text=True)
+            data = json.loads(result.stdout)
+            if (result.returncode != code or data["status"] != status
+                    or [item["id"] for item in data["advisory"]] != ["tone"]):
+                raise ValueError(result)
+            review["decisions"]["empty"] = "Show a message"
+    print("Pending and resolved decision examples passed")
+
+
 if __name__ == "__main__":
     check_site()
     example()
+    decisions()
