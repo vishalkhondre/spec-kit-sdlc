@@ -1,0 +1,18 @@
+# Changelog
+
+This page tracks user-visible changes. **Unreleased** describes work on `main`. A dated release section will appear when a version is published. Component manifest numbers and upstream Spec Kit versions are separate from this project's releases.
+
+## Unreleased
+
+### Added
+
+- Create a brief without overwriting an existing one. [PR #27](https://github.com/vishalkhondre/spec-kit-sdlc/pull/27)
+- Link new feature specifications to the brief with an optional additive preset. [PR #28](https://github.com/vishalkhondre/spec-kit-sdlc/pull/28)
+- Compare the candidate feature and artifact digest with a version 1 QA decision. A different build requires fresh evidence. [PR #29](https://github.com/vishalkhondre/spec-kit-sdlc/pull/29)
+- Follow the [reading-list quickstart](quickstart.md) and inspect both a match and a deliberate mismatch. [Issue #30](https://github.com/vishalkhondre/spec-kit-sdlc/issues/30)
+
+### Compatibility
+
+- Added a reproducible [baseline](compatibility.md) for the Copilot integration on Spec Kit v1.4.6 and v1.4.7. [PR #26](https://github.com/vishalkhondre/spec-kit-sdlc/pull/26)
+
+See the [roadmap](roadmap.md) for planned capabilities and [GitHub Releases](https://github.com/vishalkhondre/spec-kit-sdlc/releases) for published packages.
