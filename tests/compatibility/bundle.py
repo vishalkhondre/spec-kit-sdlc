@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / "bundle/local.py"
 MANAGED = (".specify/extensions/sdlc", ".specify/presets/sdlc-brief",
            ".specify/workflows/sdlc-feature", ".github/skills/speckit-sdlc-brief",
-           ".github/skills/speckit-sdlc-verify")
+           ".github/skills/speckit-sdlc-verify", ".github/skills/speckit-sdlc-release")
 REGISTRIES = {".specify/.workflow-install.lock", ".specify/bundle-records.json", ".specify/extensions.yml",
               ".specify/extensions/.registry", ".specify/presets/.registry",
               ".specify/workflows/workflow-registry.json"}
@@ -22,7 +22,7 @@ REGISTRIES = {".specify/.workflow-install.lock", ".specify/bundle-records.json",
 def inventory(root):
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in root.rglob("*") if p.is_file()
-            and not {".git", ".cache", ".backup"}.intersection(p.relative_to(root).parts)
+            and not {".git", ".cache", ".backup", "__pycache__"}.intersection(p.relative_to(root).parts)
             and p.relative_to(root).as_posix() not in REGISTRIES}
 
 

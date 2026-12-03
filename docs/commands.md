@@ -1,11 +1,12 @@
 # Command reference
 
-Install the extension and preset from source using the [quickstart](quickstart.md). These are the two commands registered by the extension.
+Install the extension and preset from source using the [quickstart](quickstart.md). The extension registers the following commands.
 
 | Extension command | Copilot skill | Effect |
 | --- | --- | --- |
 | `speckit.sdlc.brief` | `speckit-sdlc-brief` | Creates a project-owned file under `briefs/` |
 | `speckit.sdlc.verify` | `speckit-sdlc-verify` | Reads evidence and returns JSON |
+| `speckit.sdlc.release` | `speckit-sdlc-release` | [Checks release evidence and rollback readiness](release.md) without deploying |
 
 ## Create a brief
 

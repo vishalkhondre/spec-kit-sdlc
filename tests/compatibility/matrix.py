@@ -10,6 +10,7 @@ import acceptance
 import brief
 import onboarding
 import readiness
+import release
 import verify
 from baseline import RELEASES
 
@@ -20,6 +21,7 @@ SCRIPTS = HERE.parents[1] / "extension/scripts"
 def offline(root):
     (root / ".specify").mkdir()
     acceptance.cases(root, SCRIPTS / "acceptance.py")
+    release.cases(root, SCRIPTS / "release.py")
     onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")

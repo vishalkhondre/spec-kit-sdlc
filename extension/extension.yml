@@ -2,8 +2,8 @@ schema_version: "1.0"
 extension:
   id: sdlc
   name: Spec Kit SDLC
-  version: "0.3.0"
-  description: "Capture a delivery brief and match QA evidence to a candidate build."
+  version: "0.4.0"
+  description: "Capture a brief, verify QA evidence and review release readiness."
   author: "Spec Kit SDLC contributors"
   repository: https://github.com/vishalkhondre/spec-kit-sdlc
 requires:
@@ -16,3 +16,6 @@ provides:
     - name: speckit.sdlc.verify
       file: commands/speckit.sdlc.verify.md
       description: "Match an independent candidate feature and digest to a QA record."
+    - name: speckit.sdlc.release
+      file: commands/speckit.sdlc.release.md
+      description: "Check release evidence and rollback readiness without deploying."

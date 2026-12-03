@@ -107,8 +107,23 @@ def acceptance():
     print("Accepted, missing and substituted UAT examples passed")
 
 
+def release():
+    guide = (ROOT / "docs/release.md").read_text(encoding="utf-8")
+    command = re.search(r"```bash\n(.*?)\n```", guide, re.S).group(1)
+    for target, code, blockers in [("reading-list-production", 0, []),
+                                  ("reading-list-test", 1, ["target_missing_or_mismatched"])]:
+        variant = command.replace("reading-list-production", target)
+        result = subprocess.run(["bash", "-eu", "-c", variant], cwd=ROOT,
+                                capture_output=True, text=True)
+        report = json.loads(result.stdout)
+        if result.returncode != code or report["blockers"] != blockers or report["target"] != target:
+            raise ValueError(result)
+    print("Release recommendation and target mismatch passed")
+
+
 if __name__ == "__main__":
     check_site()
     example()
     decisions()
     acceptance()
+    release()

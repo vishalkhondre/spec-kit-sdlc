@@ -1,6 +1,6 @@
 # Follow a feature through delivery
 
-Select a stage to see who acts, what they need and what they pass on. The example uses a fictional reading list. The last two stages describe team responsibilities while release automation is under development.
+Select a stage to see who acts, what they need and what they pass on. The example uses a fictional reading list. The project owner controls deployment and recovery.
 
 ???+ example "1 · Brief — What should change?"
     The product owner writes down the problem. Readers spend time scanning books they have finished. The team agrees that the filter must preserve the original order and hide finished titles.
@@ -23,7 +23,7 @@ Select a stage to see who acts, what they need and what they pass on. The exampl
     **Output** — A [match or specific reason to stop](commands.md#interpret-the-result).
 
 ??? example "5 · Release — Who decides?"
-    The release owner checks business acceptance, the deployment target and a recovery plan. Record the deployed digest and run a smoke test. The verification command never deploys code.
+    The release owner [reviews the candidate, approvals, target and rollback plan](release.md) before deciding whether to deploy. Record the deployed digest and run a smoke test. The verification command never deploys code.
 
 ??? example "6 · Learn — Did the change help?"
     The product owner compares observed results with the brief. If readers still cannot find their next book, capture what went wrong and link a follow-up issue to the original brief.
