@@ -2,7 +2,7 @@ schema_version: "1.0"
 extension:
   id: sdlc
   name: Spec Kit SDLC
-  version: "0.2.0"
+  version: "0.3.0"
   description: "Capture a delivery brief and match QA evidence to a candidate build."
   author: "Spec Kit SDLC contributors"
   repository: https://github.com/vishalkhondre/spec-kit-sdlc

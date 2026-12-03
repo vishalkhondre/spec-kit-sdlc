@@ -1,0 +1,44 @@
+[
+  {
+    "feature": "unread",
+    "test_run": "qa-17",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "results": [
+      {
+        "criterion": "AC-1",
+        "test": "TC-01",
+        "result": "pass",
+        "defect": null,
+        "retest_of": null
+      },
+      {
+        "criterion": "AC-2",
+        "test": "TC-02",
+        "result": "fail",
+        "defect": "BUG-7",
+        "retest_of": null
+      }
+    ]
+  },
+  {
+    "feature": "unread",
+    "test_run": "qa-18",
+    "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "results": [
+      {
+        "criterion": "AC-1",
+        "test": "TC-01",
+        "result": "pass",
+        "defect": null,
+        "retest_of": null
+      },
+      {
+        "criterion": "AC-2",
+        "test": "TC-02",
+        "result": "pass",
+        "defect": "BUG-7",
+        "retest_of": "qa-17"
+      }
+    ]
+  }
+]

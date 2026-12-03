@@ -37,6 +37,8 @@ Run the [build comparison](quickstart.md#3-check-the-approved-build) with `--fea
 
 Fail the check if the helper exits unsuccessfully or returns no usable result. A missing result conveys no approval.
 
+For criterion coverage, linked retests and a separate business decision, run the [functional acceptance helper](acceptance.md#run-the-example).
+
 ## Check feature readiness
 
 After native tasks and before implementation, review the acceptance criteria with the people responsible for them. Record each open choice under a stable ID in `decisions/<brief-id>.json`. Keep this file with the project. For example, if AC-2 requires an empty result but leaves its display unspecified, save this as `decisions/unread.json`.

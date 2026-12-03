@@ -51,6 +51,7 @@ nav:
   - Delivery lifecycle: lifecycle.md
   - Command reference: commands.md
   - QA evidence: evidence.md
+  - Functional QA and UAT: acceptance.md
   - Compatibility: compatibility.md
   - Architecture: architecture.md
   - Roadmap: roadmap.md
