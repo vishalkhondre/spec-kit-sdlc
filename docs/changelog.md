@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Install, refresh and remove the source bundle](bundle.md) with separately pinned components. [Issue #8](https://github.com/vishalkhondre/spec-kit-sdlc/issues/8)
 - [Run and resume one feature](commands.md#run-one-feature) with native Spec Kit commands and a QA evidence check. [Issue #7](https://github.com/vishalkhondre/spec-kit-sdlc/issues/7)
 - Create a brief without overwriting an existing one. [PR #27](https://github.com/vishalkhondre/spec-kit-sdlc/pull/27)
 - Link new feature specifications to the brief with an optional additive preset. [PR #28](https://github.com/vishalkhondre/spec-kit-sdlc/pull/28)

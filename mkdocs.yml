@@ -46,6 +46,7 @@ extra_css:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
+  - Source bundle: bundle.md
   - Delivery lifecycle: lifecycle.md
   - Command reference: commands.md
   - QA evidence: evidence.md

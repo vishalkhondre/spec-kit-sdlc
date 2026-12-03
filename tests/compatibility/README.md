@@ -30,3 +30,5 @@ For a negative control, select 1.4.7 with the 1.4.6 executable. Expect a version
 These checks cover Copilot scaffolding on Linux with Bash. They do not run an AI client, exercise a delivery bundle or establish upgrade compatibility.
 
 Run `python tests/compatibility/workflow.py` with Spec Kit 1.4.6 on PATH on Linux. A temporary Copilot stand-in logs dispatch and invokes the bundled Git and feature scripts. The real workflow engine handles failure and resume. The fixture checks branch and directory counts, pending edits and missing or mismatched evidence. It does not generate a plan or implementation with a live client.
+
+For the [source bundle](../../docs/bundle.md), put Spec Kit 1.4.6, Python with PyYAML and OpenSSL 3 on PATH. Run `python tests/compatibility/bundle.py`. It uses temporary local HTTPS catalogs and compares file hashes through install, repeat install, refresh and removal. It also rejects a mismatched pin and checks that an independently installed extension keeps its local edit. No remote catalog, published release or live model is involved.
