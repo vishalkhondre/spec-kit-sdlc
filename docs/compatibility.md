@@ -9,7 +9,7 @@ The first checks exercise two fresh installations on Linux using Bash, Python 3.
 
 ## Run compatibility checks
 
-From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including onboarding reruns, brief retries, required and advisory decisions, invalid input and 15 QA cases. They need no Spec Kit installation or package downloads.
+From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including onboarding reruns, brief retries, required and advisory decisions, invalid input, 15 QA cases and [functional acceptance](acceptance.md). They need no Spec Kit installation or package downloads.
 
 ```bash
 python3 -B tests/compatibility/matrix.py offline
@@ -44,7 +44,7 @@ For a deliberate failure, run `python tests/compatibility/matrix.py 9.9.9`. Expe
 
 ## Source bundle
 
-On v1.4.6, [bundle installation](bundle.md), repeat installation, same-version refresh and removal passed in clean and existing projects. File counts before installation, after installation and after removal were 55 → 66 → 55 and 71 → 74 → 71. Original content hashes matched, including a pending specification edit and an independently installed extension with a local change. Counts exclude Git internals, registries, the workflow lock, caches and backups. The test checks bundle removal and extension ownership separately. A changed component pin failed before installation.
+On v1.4.6, [bundle installation](bundle.md), repeat installation, same-version refresh and removal passed in clean and existing projects. File counts before installation, after installation and after removal were 55 → 67 → 55 and 73 → 76 → 73. Original content hashes matched, including a pending specification edit and an independently installed extension with a local change. Counts exclude Git internals, registries, the workflow lock, caches and backups. The test checks bundle removal and extension ownership separately. A changed component pin failed before installation.
 
 ## Upgrade and rollback
 
@@ -58,7 +58,7 @@ The reading-list feature survived a CLI change and a separate Copilot integratio
 | A after Copilot refresh | 1.4.7 | 1.4.7 | 1.0.9 | 16 | Five Git skills differ from B |
 | Restored A | 1.4.6 | 1.4.6 | 1.0.9 | 16 | Saved file hashes restored |
 
-All rows use the same [source bundle](bundle.md) with bundle, extension and workflow 0.2.0 and preset 0.1.0. The [earlier rehearsal](https://github.com/vishalkhondre/spec-kit-sdlc/tree/1aa2c4c0c328a5ae0f801949ee225b848af759aa) used 0.1.0 throughout. Testing used Python 3.12 on Linux with Bash, OpenSSL 3 and PyYAML 6.0.3.
+All rows use the same [source bundle](bundle.md) with bundle and extension 0.3.0, workflow 0.2.0 and preset 0.1.0. The [earlier rehearsal](https://github.com/vishalkhondre/spec-kit-sdlc/tree/1aa2c4c0c328a5ae0f801949ee225b848af759aa) used 0.1.0 throughout. Testing used Python 3.12 on Linux with Bash, OpenSSL 3 and PyYAML 6.0.3.
 
 The refresh changed nine native skills from A (analyze, checklist, clarify, constitution, converge, implement, plan, specify and tasks). Compared with fresh B, only the Git skills for commit, feature, initialize, remote and validate differed. Both SDLC skills and the three installed component trees retained their hashes. The constitution, implementation, plan, pending task and edited specification matched across the projects. Git retained main and the active 001-unread branch, with one feature directory. The installed verifier accepted build A and rejected the changed digest in both fresh projects, after refresh and after restore.
 

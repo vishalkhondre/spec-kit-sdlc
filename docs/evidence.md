@@ -23,3 +23,5 @@ python /path/to/extension/scripts/verify.py --feature unread --digest sha256:aaa
 Exit 0 means a matching approval. Exit 1 means a mismatch or unusable evidence. Exit 2 means incorrect arguments. Read the JSON reason for detail. A changed digest needs a new test decision even when the commit is unchanged.
 
 A fabricated record can match. The caller must obtain both inputs from trusted systems. This helper checks consistency only. It neither authenticates the issuer nor deploys a build.
+
+For criterion-level results and a separate human decision, see [functional QA and UAT](acceptance.md).

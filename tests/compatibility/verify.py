@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 
+import acceptance
 from baseline import RELEASES, create, run, snapshot
 
 EXT = Path(__file__).resolve().parents[2] / "extension"
@@ -58,6 +59,7 @@ def check(root, cli, version):
         raise ValueError("Missing verification skill")
     before = snapshot(root)
     cases(root, script)
+    acceptance.cases(root, ".specify/extensions/sdlc/scripts/acceptance.py")
     if snapshot(root) != before:
         raise ValueError("Unexpected project changes")
     print("PASS", version, "15 QA evidence cases")

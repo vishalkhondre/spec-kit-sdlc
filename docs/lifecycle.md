@@ -18,7 +18,7 @@ Select a stage to see who acts, what they need and what they pass on. The exampl
     **Output** — Reviewed code, tests and a candidate artifact with a digest.
 
 ??? example "4 · Verify — Was this candidate tested?"
-    QA records the feature, tested digest, test run and decision. CI compares that record with the candidate. If B replaces A, keep the history for A and retest B.
+    QA records the feature, tested digest, test run and decision. CI compares that record with the candidate. If B replaces A, keep the history for A and retest B. Link the [defect and retest](acceptance.md#follow-the-defect), then obtain a separate UAT decision from the business reviewer.
 
     **Output** — A [match or specific reason to stop](commands.md#interpret-the-result).
 

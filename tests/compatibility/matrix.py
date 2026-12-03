@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 
+import acceptance
 import brief
 import onboarding
 import readiness
@@ -18,6 +19,7 @@ SCRIPTS = HERE.parents[1] / "extension/scripts"
 
 def offline(root):
     (root / ".specify").mkdir()
+    acceptance.cases(root, SCRIPTS / "acceptance.py")
     onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")

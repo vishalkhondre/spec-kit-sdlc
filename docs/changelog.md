@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Trace functional tests, defects and retests](acceptance.md) and check a separate human UAT decision for the same candidate. [Issue #13](https://github.com/vishalkhondre/spec-kit-sdlc/issues/13)
 - [Inventory an existing application](onboarding.md) with source references and review flags while preserving local edits. [Issue #12](https://github.com/vishalkhondre/spec-kit-sdlc/issues/12)
 - [Record decisions by acceptance criterion](commands.md#check-feature-readiness) before implementation. New workflow runs require a project decision file. Update the extension and workflow together to 0.2.0. [Issue #11](https://github.com/vishalkhondre/spec-kit-sdlc/issues/11)
 - [Run offline PR checks or select a Spec Kit compatibility matrix](compatibility.md#run-compatibility-checks). [Issue #10](https://github.com/vishalkhondre/spec-kit-sdlc/issues/10)

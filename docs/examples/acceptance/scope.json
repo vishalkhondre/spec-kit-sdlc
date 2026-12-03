@@ -1,0 +1,11 @@
+{
+  "feature": "unread",
+  "criteria": {
+    "AC-1": [
+      "TC-01"
+    ],
+    "AC-2": [
+      "TC-02"
+    ]
+  }
+}

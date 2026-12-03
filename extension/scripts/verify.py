@@ -15,8 +15,12 @@ def unique(pairs):
     return record
 
 
+def valid_candidate(feature, digest):
+    return bool(feature.strip() and feature == feature.strip() and DIGEST.fullmatch(digest))
+
+
 def verify(feature, digest, path):
-    if not feature.strip() or feature != feature.strip() or not DIGEST.fullmatch(digest):
+    if not valid_candidate(feature, digest):
         return "invalid_candidate"
     try:
         record = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
@@ -24,6 +28,12 @@ def verify(feature, digest, path):
         return "evidence_unavailable"
     except (ValueError, RecursionError):
         return "invalid_json"
+    return verify_record(feature, digest, record)
+
+
+def verify_record(feature, digest, record):
+    if not valid_candidate(feature, digest):
+        return "invalid_candidate"
     if not isinstance(record, dict) or set(record) != FIELDS:
         return "invalid_fields"
     if type(record["version"]) is not int or record["version"] != 1:
