@@ -56,3 +56,5 @@ python .specify/extensions/sdlc/scripts/verify.py --feature unread \
 Expect `digest_mismatch` and exit 1. The original approval is still valid for A. Obtain a new QA decision for B before retrying. Leave the record for A intact.
 
 [Follow the rest of the lifecycle](lifecycle.md) or [inspect the evidence format](evidence.md).
+
+Maintainers can [run the offline checks or test pinned CLI versions](compatibility.md#run-compatibility-checks) from the toolkit checkout.

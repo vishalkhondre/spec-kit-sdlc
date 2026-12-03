@@ -14,13 +14,7 @@ B = "sha256:" + "b" * 64
 RECORD = dict(version=1, feature="unread", digest=A, test_run="qa-17", decision="approved")
 
 
-def check(root, cli, version):
-    create(root, cli, version)
-    run(root, cli, "extension", "add", "--dev", str(EXT))
-    script = ".specify/extensions/sdlc/scripts/verify.py"
-    if script not in (root / ".github/skills/speckit-sdlc-verify/SKILL.md").read_text():
-        raise ValueError("Missing verification skill")
-    before = snapshot(root)
+def cases(root, script):
     evidence = root / "qa.json"
 
     def case(reason, record=RECORD, digest=A):
@@ -54,6 +48,16 @@ def check(root, cli, version):
     case("invalid_json", "{")
     case("invalid_json", '{"decision":"rejected",' + json.dumps(RECORD)[1:])
     case("evidence_unavailable", None)
+
+
+def check(root, cli, version):
+    create(root, cli, version)
+    run(root, cli, "extension", "add", "--dev", str(EXT))
+    script = ".specify/extensions/sdlc/scripts/verify.py"
+    if script not in (root / ".github/skills/speckit-sdlc-verify/SKILL.md").read_text():
+        raise ValueError("Missing verification skill")
+    before = snapshot(root)
+    cases(root, script)
     if snapshot(root) != before:
         raise ValueError("Unexpected project changes")
     print("PASS", version, "15 QA evidence cases")

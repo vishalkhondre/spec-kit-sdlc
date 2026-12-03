@@ -7,6 +7,32 @@ The first checks exercise two fresh installations on Linux using Bash, Python 3.
 | v1.4.6 | 1.4.6 | 1.0.9 | Passed |
 | v1.4.7 | 1.4.7 | 1.0.10 | Passed |
 
+## Run compatibility checks
+
+From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including brief retries, invalid input and 15 QA cases. They need no Spec Kit installation or package downloads.
+
+```bash
+python3 -B tests/compatibility/matrix.py offline
+```
+
+The [Compatibility workflow](https://github.com/vishalkhondre/spec-kit-sdlc/actions/workflows/compatibility.yml) runs that check on pull requests. For CLI evidence, choose **Run workflow** on the reviewed branch and select **1.4.6**, **1.4.7** or **all**. The selected checks run sequentially and stop on the first failure.
+
+| Selection | Coverage |
+| --- | --- |
+| 1.4.6 | Baseline, brief, preset, verification, bundle lifecycle and simulated Copilot workflow |
+| 1.4.7 | Baseline, brief, preset and verification |
+| all | Both rows and the [upgrade and recovery rehearsal](#upgrade-and-rollback) |
+
+To reproduce the manual run locally, use Linux, Bash, Git, OpenSSL 3 and Python 3.12. Start in a disposable environment with uv 0.13.9 and PyYAML 6.0.3. The runner downloads the pinned CLI sources and dependencies into temporary environments. It leaves existing Spec Kit installations alone. Package caches may persist.
+
+```bash
+python tests/compatibility/matrix.py all
+```
+
+Replace `all` with a listed version for one row. Only a zero exit and the final `PASS selected matrix` line establish that the selected checks completed. Retain the tested commit, selection and log. A passing offline check alone provides no CLI compatibility evidence.
+
+For a deliberate failure, run `python tests/compatibility/matrix.py 9.9.9`. Expect exit 2 before setup. To check a real version mismatch, follow the [two-environment setup](https://github.com/vishalkhondre/spec-kit-sdlc/blob/main/tests/compatibility/README.md) and run `python tests/compatibility/baseline.py 1.4.7 --cli "$work/a/bin/specify"`. The 1.4.6 executable should fail the integration or Git extension check. Treat any failed or skipped combination as unverified. The workflow does not publish releases or exercise a live AI client.
+
 ## What passed
 
 - Each version created two independent reading-list projects. The five project-owned file hashes, two branches and one uncommitted edit matched the recorded snapshot.

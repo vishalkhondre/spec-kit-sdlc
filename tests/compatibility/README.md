@@ -1,6 +1,8 @@
 # Reading-list compatibility fixture
 
-Run from the repository root with Python 3.11+, Git, Bash and uv. Each command builds two temporary projects. The CLI source is pinned to the commit behind each tag.
+For the [CI quickstart](../../docs/compatibility.md#run-compatibility-checks), run `python3 -B tests/compatibility/matrix.py offline` or `python tests/compatibility/matrix.py all` after installing the matrix prerequisites.
+
+Run the individual baselines from the repository root with Python 3.11+, Git, Bash and uv. Each command builds two temporary projects. The CLI source is pinned to the commit behind each tag.
 
 | Release | Copilot integration manifest | Git extension |
 | --- | --- | --- |
