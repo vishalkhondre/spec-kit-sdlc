@@ -2,13 +2,15 @@
 
 Spec Kit SDLC is a community project for teams that use [GitHub Spec Kit](https://github.com/github/spec-kit) and want to follow a feature from the original request through testing, release and feedback.
 
-**Status — planning and prototyping.** There is no installable release yet. Follow the [issue backlog](https://github.com/vishalkhondre/spec-kit-sdlc/issues) for progress.
+[Documentation](https://vishalkhondre.github.io/spec-kit-sdlc/) · [Quickstart](docs/quickstart.md) · [Compatibility](docs/compatibility.md) · [Changelog](docs/changelog.md)
+
+**Developer preview.** Try the extension and preset from source. There is no published bundle yet. Follow the [issue backlog](https://github.com/vishalkhondre/spec-kit-sdlc/issues) for progress.
 
 ## The first experiment
 
 A reader asks to filter a reading list by unread books. We capture the intended outcome in a brief, link it to the feature specification and use the standard Spec Kit workflow to implement the change.
 
-QA approves build A. A later change produces build B. Can the team tell which build was tested before it releases anything? The proposed verification step must accept the approval for A only when A is the candidate. A missing record or a different artifact digest must stop the check and explain why.
+QA approves build A. A later change produces build B. Can the team tell which build was tested before it releases anything? The verification step accepts the approval for A only when A is the candidate. A missing record or a different artifact digest must stop the check and explain why.
 
 We will also upgrade Spec Kit halfway through the feature, finish the work and rehearse rollback. The test must preserve the project's constitution, edits and feature history without manual repairs. We will publish the exact combinations we test.
 
@@ -25,8 +27,9 @@ The project will not replace a team's CI system, grant approval on behalf of a r
 1. Pick the lowest-numbered open issue whose dependencies are complete. Check for an active branch or pull request first. Keep one item active.
 2. Read its acceptance criteria and identify the test that would demonstrate success. Use a branch named `issue-<number>-<short-description>`.
 3. Make the smallest change that satisfies the issue. Run the listed checks, including a relevant failure case for executable changes.
-4. Open a linked pull request with the change, evidence, limitations and rollback steps. Review the diff against every criterion. Keep the issue open while the pull request awaits review.
-5. After merge, verify the result on the default branch, record the evidence and close the issue if it is still open. Repeat from step 1.
+4. Update the [documentation](docs/contributing.md) and examples in the same PR. Record user-facing changes under [Unreleased](docs/changelog.md). Run the strict site build and documentation tests.
+5. Open a linked pull request with the change, evidence, limitations and rollback steps. Review the diff against every criterion. Keep the issue open while the pull request awaits review.
+6. After merge, verify the default branch and affected published pages, record the evidence and close the issue if it is still open. Repeat from step 1.
 
 If blocked, record the exact blocker and what would resolve it. Pause dependent work. Resume the same issue when the blocker clears. Keep unverified checks visible.
 

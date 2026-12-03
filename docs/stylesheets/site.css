@@ -1,0 +1,11 @@
+:root { --md-primary-fg-color:#112b42; --md-accent-fg-color:#00766d; }
+[data-md-color-scheme=default] { --md-typeset-a-color:#006c64; }
+[data-md-color-scheme=slate] { --md-typeset-a-color:#63ddca; --md-accent-fg-color:#82eada; }
+.md-typeset h1,.md-typeset h2 { font-weight:650; color:var(--md-default-fg-color); letter-spacing:-.03em; }
+.md-typeset .intro { background:#112b42; color:#f4f9fc; padding:1.4rem; border-radius:.5rem; margin-bottom:1.3rem; }
+.md-typeset .intro h1 { color:white; line-height:1.15; margin:.5rem 0; font-size:clamp(1.5rem,4vw,2.1rem); }
+.md-typeset .intro strong,.md-typeset .intro a { color:#90ebda; }
+.md-typeset .intro p { margin:.6rem 0; }
+.md-typeset .intro .md-button { border-color:#90ebda; padding:.4rem .75rem; }
+.md-typeset .intro .md-button:hover,.md-typeset .intro .md-button:focus { background:#90ebda; color:#112b42; }
+.md-typeset table:not([class]) th { background:#183951; color:white; }
