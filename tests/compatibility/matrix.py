@@ -10,6 +10,7 @@ import acceptance
 import brief
 import changes
 import engineering
+import evaluation_cases
 import onboarding
 import quality
 import readiness
@@ -30,6 +31,7 @@ def offline(root):
     changes.exercise(root)
     quality.exercise(root)
     engineering.exercise(root / "engineering")
+    evaluation_cases.exercise(root / "trial")
     onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")
