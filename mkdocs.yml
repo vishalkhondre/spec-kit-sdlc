@@ -46,6 +46,7 @@ extra_css:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
+  - Adoption guide: adoption.md
   - Existing applications: onboarding.md
   - Small changes: small-changes.md
   - Source bundle: bundle.md

@@ -26,4 +26,6 @@ Open the local address printed by MkDocs. Edit Markdown in `docs/` and update `m
 
 ## Publishing a release
 
+Before proposing a tag, follow the [adoption rehearsal and license review](adoption.md#release-review). Keep the release on hold while licensing is unresolved.
+
 Move released entries into a section named for the actual tag and publication date in YYYY-MM-DD format. Leave a fresh Unreleased heading at the top. Cross-link the GitHub release and its compatibility notes. Do not assign a release date to planned work.
