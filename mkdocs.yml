@@ -58,5 +58,6 @@ nav:
   - Compatibility: compatibility.md
   - Architecture: architecture.md
   - Roadmap: roadmap.md
+  - Quality checks: quality.md
   - Contributing: contributing.md
   - Changelog: changelog.md
