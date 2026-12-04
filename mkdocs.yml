@@ -47,6 +47,7 @@ nav:
   - Overview: index.md
   - Quickstart: quickstart.md
   - Existing applications: onboarding.md
+  - Small changes: small-changes.md
   - Source bundle: bundle.md
   - Delivery lifecycle: lifecycle.md
   - Command reference: commands.md

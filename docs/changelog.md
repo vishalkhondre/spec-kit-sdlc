@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Check bugfix and documentation scope](small-changes.md) against the reviewed commits and retain reproduction evidence. [Issue #16](https://github.com/vishalkhondre/spec-kit-sdlc/issues/16)
 - [Record production checks and follow-up actions](outcomes.md) without overwriting the brief or previous observations. [Issue #15](https://github.com/vishalkhondre/spec-kit-sdlc/issues/15)
 - [Check release readiness](release.md) against the approved target and rollback plan without deploying. [Issue #14](https://github.com/vishalkhondre/spec-kit-sdlc/issues/14)
 - [Trace functional tests, defects and retests](acceptance.md) and check a separate human UAT decision for the same candidate. [Issue #13](https://github.com/vishalkhondre/spec-kit-sdlc/issues/13)

@@ -26,6 +26,7 @@ A reader wants a filter that hides finished books. QA tests the change in build 
 | --- | --- |
 | Run the example on my machine | [Quickstart](quickstart.md) |
 | Document an existing application | [Onboarding workflow](onboarding.md) |
+| Correct a regression or edit prose | [Small changes](small-changes.md) |
 | See how a feature moves between people | [Delivery lifecycle](lifecycle.md) |
 | Understand a failed check | [Command reference](commands.md) and [QA evidence](evidence.md) |
 | Check my Spec Kit version | [Compatibility](compatibility.md) |
