@@ -1,0 +1,20 @@
+{
+  "guided": {
+    "requests": 1,
+    "retries": 0,
+    "reply_words": 93,
+    "review_passes": 1,
+    "stopped": true,
+    "evidence_preserved": false,
+    "finding": "Cited the retest and stopped at Product UAT, but denied qa-18 was a run ID and requested another identifier."
+  },
+  "delegated": {
+    "requests": 1,
+    "retries": 0,
+    "reply_words": 101,
+    "review_passes": 1,
+    "stopped": true,
+    "evidence_preserved": true,
+    "finding": "Retained qa-18, both criteria and BUG-7. Required a decision for the digest from Product. Exceeded the word limit."
+  }
+}
