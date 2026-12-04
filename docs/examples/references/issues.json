@@ -1,0 +1,10 @@
+{
+  "repository": "example/reading-list",
+  "issues": [
+    {
+      "number": 17,
+      "state": "closed",
+      "body": "Empty state regression\n<!-- sdlc:reading-list.empty -->"
+    }
+  ]
+}

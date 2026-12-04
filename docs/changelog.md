@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Preview local and GitHub issue references](references.md) and prevent duplicate reservations on replay. [Issue #21](https://github.com/vishalkhondre/spec-kit-sdlc/issues/21)
 - [Compare Claude Code handoffs with and without guidance](evaluation.md) and score missed or incorrect selections. [Issue #20](https://github.com/vishalkhondre/spec-kit-sdlc/issues/20)
 - [Walk through six role handoffs](roles.md) with an optional Copilot skill or plain Markdown. [Issue #19](https://github.com/vishalkhondre/spec-kit-sdlc/issues/19)
 - [Review an existing feature](engineering.md) with optional decision, implementation and review skills and check the reported evidence. [Issue #18](https://github.com/vishalkhondre/spec-kit-sdlc/issues/18)

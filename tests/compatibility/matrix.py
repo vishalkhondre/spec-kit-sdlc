@@ -14,6 +14,7 @@ import evaluation_cases
 import onboarding
 import quality
 import readiness
+import references
 import release
 import learn
 import verify
@@ -35,6 +36,7 @@ def offline(root):
     onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")
+    references.exercise(root / "references")
     verify.cases(root, SCRIPTS / "verify.py")
     print("PASS offline brief, readiness and QA checks")
 
