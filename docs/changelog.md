@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [See how “Show unread books” becomes a test](lifecycle.md#what-if-every-book-has-been-read) and what to ask readers after release. [Issue #54](https://github.com/vishalkhondre/spec-kit-sdlc/issues/54)
 - [Follow the failed test and retest](acceptance.md#follow-the-defect) without confusing them with the separate quickstart approval. [Issue #53](https://github.com/vishalkhondre/spec-kit-sdlc/issues/53)
 - [Review documentation in plain English](contributing.md#review-the-writing) with examples of a clearer overview, procedure and error message. [Issue #52](https://github.com/vishalkhondre/spec-kit-sdlc/issues/52)
 - [Rehearse installation, upgrade and recovery](adoption.md) and review client coverage and release limitations. [Issue #24](https://github.com/vishalkhondre/spec-kit-sdlc/issues/24)

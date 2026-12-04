@@ -27,3 +27,23 @@ Select a stage to see who acts, what they need and what they pass on. The exampl
 
 ??? example "6 · Learn — Did the change help?"
     The product owner [compares production results with the brief](outcomes.md) and records missing evidence explicitly. If readers still cannot find their next book, capture what went wrong and link a follow-up issue to the original brief.
+
+## What if every book has been read?
+
+“Show unread books” sounds precise until the filter leaves a blank screen. Did the reader finish every book, or did the app lose the list? In spec-driven development, the team agrees on what the reader should see before choosing how to build it.
+
+These excerpts illustrate files in your own project. The folder name depends on your feature. The [example workflow lists the native Spec Kit commands](https://github.com/vishalkhondre/spec-kit-sdlc/blob/main/workflow/workflow.yml) used here.
+
+1. **Why bother?** The product owner writes a [brief](quickstart.md#2-write-a-brief) in `briefs/unread.md`. “Help readers find their next book without scanning finished titles. Show each unread title once and hide finished books.”
+2. **What must the app do?** The team uses `speckit.specify` and [links the brief](commands.md#link-the-brief) from `specs/001-unread/spec.md`. The requirement says the reader must be able to tell when no unread books remain.
+3. **What would count as a pass?** In the same specification, the product owner and tester agree on acceptance criterion **AC-2**. Given two finished books and no others, when the reader selects Unread, the view shows “No unread books” and no titles.
+4. **How will it work?** With `speckit.plan`, the developer records a choice in `plan.md` beside the specification. Filter a copy of the list so switching back to All still shows both books.
+5. **What work can someone pick up?** With `speckit.tasks`, the developer adds a task to `tasks.md` in the same folder. Show the message when the filtered list is empty and add a test for AC-2.
+
+If the specification only says “show an empty result”, ask the product owner whether a blank screen is acceptable. Record the answer in `decisions/unread.json`, edit AC-2 in the existing `spec.md` and update the task and test. [Check readiness](commands.md#check-feature-readiness) again. The check can tell you a decision is recorded. Someone still needs to read AC-2 and compare it with the answer.
+
+### Did the message help?
+
+Start with the [failed run](examples/acceptance/runs.json). Test TC-02 failed on build A in qa-17. The [test scope](examples/acceptance/scope.json) takes you back to AC-2 and the specification links back to the brief. Follow AC-2 forward to [the retest](acceptance.md#follow-the-defect) and you can see that build B passed in qa-18. Before release, the team still has no evidence that readers understand the message.
+
+The [first production observation](examples/outcomes/initial.json) reports correct titles across 12 sample lists. It says nothing about how readers interpreted an empty view. Here’s one follow-up the product owner could try. Ask five readers to filter an all-finished list. Ask “What happened to your books?” before offering hints. Count how many explain that the books are still there and all are finished. If anyone thinks the books disappeared, [record what confused them](outcomes.md) and try clearer wording.
