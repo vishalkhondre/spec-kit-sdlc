@@ -8,29 +8,34 @@ hide:
 
 Spec Kit SDLC · **Developer preview**
 
-# Which build did QA approve?
+# The build changed. Does QA’s approval still apply?
 
-A reader filters out finished books. When the list is empty, build A shows a blank screen. A developer fixes it in build B. How do we know which build passed?
-
-[Try the example](quickstart.md){ .md-button }
+**No.** If the contents changed, the old approval covers only the build QA tested. Keep that record and ask QA to test the new build.
 
 </div>
 
-**QA approved build B after a retest.** [Follow the defect](acceptance.md#follow-the-defect) or try a separate match and mismatch in the quickstart. Spec Kit SDLC adds a short brief, a link from the feature specification and a check that compares the release candidate with the build QA accepted.
+In the [reading-list example](acceptance.md#follow-the-defect), build A showed a blank screen when every book was finished. QA approved build B after the fix. If someone rebuilds the app, Spec Kit SDLC can compare the new file’s fingerprint (its SHA-256 digest) with the one QA recorded for B. [See what to do if they differ](commands.md#interpret-the-result) and [which records to trust](evidence.md).
 
-[GitHub Spec Kit](https://github.com/github/spec-kit) still manages the feature branch, specification, plan, tasks and implementation. You can try the additional commands from source. You can also [install the source bundle](bundle.md).
+## When would I use this?
+
+[GitHub Spec Kit](https://github.com/github/spec-kit) may be enough if you want to write a specification, plan the work and turn tasks into code. Spec Kit SDLC extends it without changing Spec Kit itself.
+
+Use the toolkit when you also need to explain why a feature matters, which build passed and what happened after release. For example, the [original brief](lifecycle.md#what-if-every-book-has-been-read) says readers should find their next book. A passing test tells you the message appeared. You still need to [check whether readers understood it](lifecycle.md#did-the-message-help).
 
 ## Choose a starting point
 
-| I want to… | Start here |
-| --- | --- |
-| Run the example on my machine | [Quickstart](quickstart.md) |
-| Document an existing application | [Onboarding workflow](onboarding.md) |
-| Correct a regression or edit prose | [Small changes](small-changes.md) |
-| See how a feature moves between people | [Delivery lifecycle](lifecycle.md) |
-| Understand a failed check | [Command reference](commands.md) and [QA evidence](evidence.md) |
-| Check my Spec Kit version | [Compatibility](compatibility.md) |
-| Understand the design or contribute | [Architecture](architecture.md) and [Contributing](contributing.md) |
-| See what changed and what comes next | [Changelog](changelog.md) and [Roadmap](roadmap.md) |
+**Developer preview.** You run the scripts from source. The quickstart uses fictional records to simulate a match and a mismatch. It never contacts a live QA service. Your team supplies trusted records and decides whether to deploy. [Check the upgrade limits](compatibility.md#limits) before changing an existing project.
 
-The check compares records. Your team still decides who can approve a build, where evidence comes from and when to deploy.
+[Try the example](quickstart.md){ .md-button }
+
+Already using Spec Kit? [Document the application in a copy of your project](onboarding.md) or [try the source bundle in a sandbox](bundle.md).
+
+## Questions by role
+
+- **Product** · [How do I check whether the change helped?](outcomes.md)
+- **Architecture** · [Which files belong to our project and which can Spec Kit replace?](architecture.md#ownership)
+- **Development** · [Which decisions do I need before I start coding?](commands.md#check-feature-readiness)
+- **QA** · [How do I link a failed test to its retest?](acceptance.md#follow-the-defect)
+- **Release and operations** · [What should we check before relying on a rollback plan?](release.md)
+
+For a smaller fix, see [small changes](small-changes.md). To improve the toolkit, read the [contributing guide](contributing.md), [changelog](changelog.md) and [roadmap](roadmap.md).
