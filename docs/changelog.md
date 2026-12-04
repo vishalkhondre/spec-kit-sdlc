@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Review documentation in plain English](contributing.md#review-the-writing) with examples of a clearer overview, procedure and error message. [Issue #52](https://github.com/vishalkhondre/spec-kit-sdlc/issues/52)
 - [Rehearse installation, upgrade and recovery](adoption.md) and review client coverage and release limitations. [Issue #24](https://github.com/vishalkhondre/spec-kit-sdlc/issues/24)
 - [Review a bounded Claude Code trial](trial.md) with an unresolved UAT decision and explicit stop conditions. [Issue #23](https://github.com/vishalkhondre/spec-kit-sdlc/issues/23)
 - [Compare fictional Jira, Confluence and test-run exports](mappings.md) without overwriting conflicting sources. [Issue #22](https://github.com/vishalkhondre/spec-kit-sdlc/issues/22)
