@@ -90,10 +90,10 @@ specify workflow run "$work/toolkit/workflow/workflow.yml" -i feature=unread --j
 
 Keep the run ID. The workflow checks for a nonempty brief and asks native specify to link it. After native plan and tasks, the workflow stops for [required decisions](#check-feature-readiness) before implement and converge. Use the 0.2.0 extension and workflow together. Earlier workflow runs retain their original steps. Git feature creation belongs to Spec Kit. If a step fails, inspect the existing feature context and fix the cause before resuming. Avoid starting a second run for the feature.
 
-With no build evidence, expect a failed verify step. Check the brief link and implementation, then obtain the immutable digest from your build and a separate [QA record](evidence.md) using the brief ID as the feature. For a fictional retry with build A, use the quickstart's qa.json and replace RUN_ID below.
+With no build evidence, expect a failed verify step. Check the brief link and implementation, then obtain the immutable digest from your build and a separate [QA record](evidence.md) using the brief ID as the feature. For a practice run, use the [quickstart approval](quickstart.md#3-check-the-approved-build) for `demo-01` in `qa.json`. Replace `RUN_ID` below with the workflow run ID, which is separate from the QA run ID.
 
 ```bash
-export SDLC_DIGEST=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+export SDLC_DIGEST=sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 export SDLC_QA="$PWD/qa.json"
 specify workflow resume RUN_ID --json
 ```

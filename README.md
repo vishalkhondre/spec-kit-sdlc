@@ -12,7 +12,7 @@ For an existing project, [record current behaviour](docs/onboarding.md) before w
 
 A reader asks to filter a reading list by unread books. We capture the intended outcome in a brief, link it to the feature specification and use the standard Spec Kit workflow to implement the change.
 
-QA approves build A. A later change produces build B. Can the team tell which build was tested before it releases anything? The verification step accepts the approval for A only when A is the candidate. A missing record or a different artifact digest must stop the check and explain why.
+When every book has been read, build A shows a blank screen. QA opens BUG-7. After the fix, QA retests the empty list and approves build B. [Follow the defect](docs/acceptance.md#follow-the-defect) to see why that approval covers only B. The quickstart uses a separate practice record.
 
 The [upgrade rehearsal](docs/compatibility.md#upgrade-and-rollback) preserved pending work through a CLI change, Copilot refresh and rollback. The Git extension stayed at its installed version.
 

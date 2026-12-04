@@ -50,6 +50,40 @@ def check_site():
     print(f"Checked internal links and anchors across {len(pages)} pages")
 
 
+def check_history(demo):
+    docs = ROOT / "docs"
+
+    def record(name):
+        return json.loads((docs / "examples" / name).read_text(encoding="utf-8"))
+
+    failed, passed = record("acceptance/runs.json")
+    qa = record("acceptance/qa.json")
+    plan = record("release/plan.json")
+    first = record("outcomes/initial.json")
+    later = record("outcomes/regression.json")
+    if demo["test_run"] in {failed["test_run"], passed["test_run"]}:
+        raise ValueError("Practice approval reused a walkthrough run ID")
+    evidence = (docs / "evidence.md").read_text(encoding="utf-8")
+    if demo != json.loads(re.search(r"```json\n(.*?)\n```", evidence, re.S).group(1)):
+        raise ValueError("Quickstart and evidence guide disagree")
+    if (failed["test_run"] != "qa-17" or passed["test_run"] != "qa-18"
+            or qa["test_run"] != passed["test_run"] or qa["decision"] != "approved"):
+        raise ValueError("Only the successful retest should be approved")
+    for run, result, previous in [(failed, "fail", None), (passed, "pass", "qa-17")]:
+        case = [r for r in run["results"] if r["test"] == "TC-02"]
+        if len(case) != 1 or (case[0]["result"], case[0]["defect"], case[0]["retest_of"]) != (
+                result, "BUG-7", previous):
+            raise ValueError("Broken BUG-7 history")
+    if len({demo["digest"], failed["digest"], passed["digest"], plan["rollback"]["digest"]}) != 4:
+        raise ValueError("Practice, failed, passed and recovery builds must differ")
+    for item in (qa, record("acceptance/uat.json"), plan, first, later):
+        if item["feature"] != "unread" or item["digest"] != passed["digest"]:
+            raise ValueError("Candidate changed after retest")
+    if first["deployment"] != "deploy-42" or later["deployment"] != first["deployment"] or (
+            later["follow_up"]["reference"] != "READ-43"):
+        raise ValueError("Broken deployment history")
+
+
 def example():
     guide = (ROOT / "docs/quickstart.md").read_text(encoding="utf-8")
     setup, write, approved, rejected = re.findall(r"```bash\n(.*?)\n```", guide, re.S)
@@ -68,6 +102,7 @@ def example():
                 raise ValueError(result.stdout)
         if not (project / "briefs/unread.md").is_file():
             raise ValueError("Missing example brief")
+        check_history(json.loads((project / "qa.json").read_text(encoding="utf-8")))
         outcomes = (ROOT / "docs/outcomes.md").read_text(encoding="utf-8")
         command = re.search(r"```bash\n(.*?)\n```", outcomes, re.S).group(1)
         (project / "toolkit").symlink_to(ROOT, target_is_directory=True)

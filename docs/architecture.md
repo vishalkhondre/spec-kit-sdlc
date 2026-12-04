@@ -23,7 +23,7 @@ An extension alone can supply commands, but distributing it with a preset and wo
 1. A reader wants to filter unread books. The proposed `speckit.sdlc.brief` records the outcome and assigns a stable brief ID before a feature branch exists. It creates no branch. If a brief already exists, ask before changing it.
 2. Native `specify` and the Git integration create one feature branch and directory. Link the brief ID using the preset. Use the native feature context rather than guessing the next directory number. An existing project override may mask the preset. Report a missing link instead of editing that override.
 3. Use native `clarify` when needed, then `plan`, `tasks`, `implement` and `converge`. Resume incomplete work from the project files. No downstream check should depend on the wording of a generated Markdown heading or the punctuation of a task ID.
-4. CI builds A. A reviewer accepts A after test run 17. The proposed `speckit.sdlc.verify` compares the feature, artifact digest, test reference and decision with the release candidate. A matching record passes this check only. For B, require fresh evidence even if the source commit is identical.
+4. Build A fails the empty-list test in `qa-17`. After the fix, QA approves build B in `qa-18`. The `speckit.sdlc.verify` command compares the candidate feature and digest with the QA record. [Check the run history separately](acceptance.md) to confirm the retest.
 5. The command presents the result. CI independently runs the same deterministic check. An unavailable result stays unverified. The deployment system and human approver retain authority.
 
 The first fixture uses fictional records to test matching. It cannot establish who issued an approval. A production integration must retrieve decisions from an authoritative source. No external tracker or live deployment is needed for this experiment.
@@ -41,7 +41,7 @@ Record the exact CLI tag, integration key and client version, bundle release, co
 
 Before the in-place run, use an isolated copy containing the user's pending edits. Record file hashes and the installed component inventory. Keep the original working tree untouched. Test a locally edited managed file separately and expect an explicit conflict. Never force a refresh as the default response.
 
-Stop if a required check disappears, a user edit changes unexpectedly, an approval for A passes for B, or the workflow needs manual repairs. Bundle updates can leave earlier components changed after a later failure. Discard the failed test copy, reconstruct the saved baseline in a clean environment and compare the inventory and project-owned hashes. Do not advertise B until recovery and all required checks pass. If a fix is needed, publish and retest a new bundle version separately.
+Stop if a required check disappears, a user edit changes unexpectedly, an approval for B passes for A, or the workflow needs manual repairs. Bundle updates can leave earlier components changed after a later failure. Discard the failed test copy, reconstruct the saved baseline in a clean environment and compare the inventory and project-owned hashes. Do not advertise B until recovery and all required checks pass. If a fix is needed, publish and retest a new bundle version separately.
 
 ## Upstream references
 

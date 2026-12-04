@@ -34,14 +34,14 @@ The helper creates one file. A second run with the same ID preserves it and exit
 
 ## 3. Check the approved build
 
-Save this fictional QA response locally. In a real pipeline the candidate digest and the approval must come from separate, trusted sources.
+This short exercise uses its own test run, `demo-01`. It is separate from the [failed test and retest](acceptance.md#follow-the-defect) in the longer story. Save the fictional approval below in your sandbox. In a real pipeline the candidate digest and the approval must come from separate, trusted sources.
 
 ```bash
 cat > qa.json <<'JSON'
-{"version":1,"feature":"unread","digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","test_run":"qa-17","decision":"approved"}
+{"version":1,"feature":"unread","digest":"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","test_run":"demo-01","decision":"approved"}
 JSON
 python .specify/extensions/sdlc/scripts/verify.py --feature unread \
-  --digest sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --evidence qa.json
+  --digest sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd --evidence qa.json
 ```
 
 Expect `{"matched": true, "reason": "match"}` and exit 0.
@@ -50,11 +50,11 @@ Expect `{"matched": true, "reason": "match"}` and exit 0.
 
 ```bash
 python .specify/extensions/sdlc/scripts/verify.py --feature unread \
-  --digest sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --evidence qa.json
+  --digest sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee --evidence qa.json
 ```
 
-Expect `digest_mismatch` and exit 1. The original approval is still valid for A. Obtain a new QA decision for B before retrying. Leave the record for A intact.
+Expect `digest_mismatch` and exit 1. The candidate digest now starts with `sha256:e`. The approval covers the file whose digest starts with `sha256:d`. Keep the original record and ask QA to test the new candidate.
 
-[Follow the rest of the lifecycle](lifecycle.md) or [inspect the evidence format](evidence.md).
+[Explore the delivery lifecycle](lifecycle.md) or [inspect the evidence format](evidence.md).
 
 Maintainers can [run the offline checks or test pinned CLI versions](compatibility.md#run-compatibility-checks) from the toolkit checkout.

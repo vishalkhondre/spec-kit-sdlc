@@ -6,17 +6,17 @@ hide:
 
 <div class="intro" markdown>
 
-**SPEC KIT SDLC  /  DEVELOPER PREVIEW**
+Spec Kit SDLC · **Developer preview**
 
 # Which build did QA approve?
 
-A reader wants a filter that hides finished books. QA tests the change in build A. A developer then fixes a typo and produces build B. Should the approval carry over?
+A reader filters out finished books. When the list is empty, build A shows a blank screen. A developer fixes it in build B. How do we know which build passed?
 
 [Try the example](quickstart.md){ .md-button }
 
 </div>
 
-**Build B needs its own evidence.** Spec Kit SDLC adds a short brief, a link from the feature specification and a check that compares the release candidate with the build QA accepted.
+**QA approved build B after a retest.** [Follow the defect](acceptance.md#follow-the-defect) or try a separate match and mismatch in the quickstart. Spec Kit SDLC adds a short brief, a link from the feature specification and a check that compares the release candidate with the build QA accepted.
 
 [GitHub Spec Kit](https://github.com/github/spec-kit) still manages the feature branch, specification, plan, tasks and implementation. You can try the additional commands from source. You can also [install the source bundle](bundle.md).
 
