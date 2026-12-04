@@ -1,0 +1,7 @@
+{
+  "runId": "qa-18",
+  "name": "Unread regression",
+  "tester": "QA team",
+  "artifact": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "results": {"TC-01": "pass", "TC-02": "pass"}
+}

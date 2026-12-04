@@ -12,6 +12,7 @@ import changes
 import engineering
 import evaluation_cases
 import onboarding
+import provider_cases
 import quality
 import readiness
 import references
@@ -37,6 +38,7 @@ def offline(root):
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")
     references.exercise(root / "references")
+    provider_cases.exercise(root / "mappings")
     verify.cases(root, SCRIPTS / "verify.py")
     print("PASS offline brief, readiness and QA checks")
 
