@@ -63,5 +63,6 @@ nav:
   - Role handoffs: roles.md
   - Agent evaluation: evaluation.md
   - Optional references: references.md
+  - Provider mappings: mappings.md
   - Contributing: contributing.md
   - Changelog: changelog.md
