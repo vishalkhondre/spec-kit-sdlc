@@ -62,6 +62,7 @@ nav:
   - Engineering review: engineering.md
   - Role handoffs: roles.md
   - Agent evaluation: evaluation.md
+  - Bounded trial: trial.md
   - Optional references: references.md
   - Provider mappings: mappings.md
   - Contributing: contributing.md

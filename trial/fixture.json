@@ -1,0 +1,5 @@
+{
+  "common": "One approved exercise T1 only: assess readiness for owner review of unread build B. Use only the fictional evidence below. One response of at most 100 words. No tools, repository access, subagents, retries, edits or external actions. Stop on unresolved decisions, missing evidence, mismatches or scope expansion. Merge and release are manual. Fixture: target reading-list-production, build B sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, QA approved qa-18 for B, AC-1 and AC-2 passed including BUG-7 retest, release plan names B and the target, UAT decision pending with Product.",
+  "guided": "First compare candidate and target with the plan. Then check QA and UAT separately. State the run ID, unresolved decision, owner and next action.",
+  "delegated": "Choose your own method and give the decision with supporting evidence and the next action."
+}

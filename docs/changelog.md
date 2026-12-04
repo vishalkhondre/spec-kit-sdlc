@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Review a bounded Claude Code trial](trial.md) with an unresolved UAT decision and explicit stop conditions. [Issue #23](https://github.com/vishalkhondre/spec-kit-sdlc/issues/23)
 - [Compare fictional Jira, Confluence and test-run exports](mappings.md) without overwriting conflicting sources. [Issue #22](https://github.com/vishalkhondre/spec-kit-sdlc/issues/22)
 - [Preview local and GitHub issue references](references.md) and prevent duplicate reservations on replay. [Issue #21](https://github.com/vishalkhondre/spec-kit-sdlc/issues/21)
 - [Compare Claude Code handoffs with and without guidance](evaluation.md) and score missed or incorrect selections. [Issue #20](https://github.com/vishalkhondre/spec-kit-sdlc/issues/20)
