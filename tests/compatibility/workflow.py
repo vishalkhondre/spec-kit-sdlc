@@ -60,7 +60,7 @@ echo done
     review["decisions"]["empty"] = "Show a message"
     decisions.write_text(json.dumps(review))
     qa = root / "qa.json"
-    record = dict(version=1, feature="unread", digest=DIGEST, decision="approved", test_run="qa-17")
+    record = dict(version=1, feature="unread", digest=DIGEST, decision="approved", test_run="workflow-sample")
     if retry:
         state = execute("resume", blocked["run_id"])
         assert state["status"] == "failed" and state["current_step_id"] == "verify", state

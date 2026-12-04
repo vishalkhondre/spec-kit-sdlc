@@ -42,7 +42,7 @@ def state(root):
 
 def check_evidence(root):
     digest = "sha256:" + "a" * 64
-    record = dict(version=1, feature="unread", digest=digest, decision="approved", test_run="qa-17")
+    record = dict(version=1, feature="unread", digest=digest, decision="approved", test_run="upgrade-sample")
     evidence = root.parent / "qa.json"
     evidence.write_text(json.dumps(record))
     cmd = [sys.executable, ".specify/extensions/sdlc/scripts/verify.py",

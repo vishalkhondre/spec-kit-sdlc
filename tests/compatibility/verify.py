@@ -14,7 +14,7 @@ from baseline import RELEASES, create, run, snapshot
 EXT = Path(__file__).resolve().parents[2] / "extension"
 A = "sha256:" + "a" * 64
 B = "sha256:" + "b" * 64
-RECORD = dict(version=1, feature="unread", digest=A, test_run="qa-17", decision="approved")
+RECORD = dict(version=1, feature="unread", digest=A, test_run="verify-sample", decision="approved")
 
 
 def cases(root, script):
