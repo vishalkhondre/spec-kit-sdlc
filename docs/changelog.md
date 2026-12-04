@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Rehearse installation, upgrade and recovery](adoption.md) and review client coverage and release limitations. [Issue #24](https://github.com/vishalkhondre/spec-kit-sdlc/issues/24)
 - [Review a bounded Claude Code trial](trial.md) with an unresolved UAT decision and explicit stop conditions. [Issue #23](https://github.com/vishalkhondre/spec-kit-sdlc/issues/23)
 - [Compare fictional Jira, Confluence and test-run exports](mappings.md) without overwriting conflicting sources. [Issue #22](https://github.com/vishalkhondre/spec-kit-sdlc/issues/22)
 - [Preview local and GitHub issue references](references.md) and prevent duplicate reservations on replay. [Issue #21](https://github.com/vishalkhondre/spec-kit-sdlc/issues/21)
