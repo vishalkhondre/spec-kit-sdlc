@@ -1,5 +1,6 @@
 """Exercise the release recommendation with fictional, read-only evidence."""
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -38,6 +39,21 @@ def cases(root, script):
                 or before != inventory() or (root / "deployed").exists()):
             raise ValueError((reason, result))
 
+    case()
+    skill = EXAMPLES.parents[1] / ".github/skills/sdlc-handoff/SKILL.md"
+    guidance = skill.read_text(encoding="utf-8")
+    for role in ("Product", "Architecture", "Development", "QA", "Release", "Operations"):
+        if f"| {role} |" not in guidance:
+            raise ValueError(f"Missing handoff for {role}")
+    advice = json.loads(re.search(r"```json\n(.*?)\n```", guidance, re.S).group(1))
+    if (advice["kind"] != "simulation" or advice["human_decision"] != "pending"
+            or advice["digest"] != digest or advice["feature"] != records["uat"]["feature"]):
+        raise ValueError(advice)
+    if records["runs"][-1]["test_run"] != "qa-18" or "qa-18" not in advice["evidence"][0]:
+        raise ValueError("Check the handoff against the final QA run")
+    case("uat:invalid_uat", uat=advice)
+    case("uat:invalid_uat", uat=dict(records["uat"], **advice))
+    case("invalid_plan", plan=advice)
     case()
     case("plan_candidate_mismatch", candidate="sha256:" + "a" * 64)
     case("qa:invalid_candidate", candidate="latest")

@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Walk through six role handoffs](roles.md) with an optional Copilot skill or plain Markdown. [Issue #19](https://github.com/vishalkhondre/spec-kit-sdlc/issues/19)
 - [Review an existing feature](engineering.md) with optional decision, implementation and review skills and check the reported evidence. [Issue #18](https://github.com/vishalkhondre/spec-kit-sdlc/issues/18)
 - [Check committed Python and JSON files](quality.md) in CI and distinguish violations, unavailable tools and reviewed exceptions. [Issue #17](https://github.com/vishalkhondre/spec-kit-sdlc/issues/17)
 - [Check bugfix and documentation scope](small-changes.md) against the reviewed commits and retain reproduction evidence. [Issue #16](https://github.com/vishalkhondre/spec-kit-sdlc/issues/16)
