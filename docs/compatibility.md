@@ -9,7 +9,7 @@ The first checks exercise two fresh installations on Linux using Bash, Python 3.
 
 ## Run compatibility checks
 
-From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including onboarding reruns, brief retries, required and advisory decisions, invalid input, 15 QA cases, [functional acceptance](acceptance.md), [release readiness](release.md) and [production outcomes](outcomes.md). They need no Spec Kit installation or package downloads.
+From the repository root, use Python 3.12 for the offline checks. These run the source helpers against disposable files, including [small-change scope checks](small-changes.md), onboarding reruns, brief retries, required and advisory decisions, invalid input, 15 QA cases, [functional acceptance](acceptance.md), [release readiness](release.md) and [production outcomes](outcomes.md). They need no Spec Kit installation or package downloads.
 
 ```bash
 python3 -B tests/compatibility/matrix.py offline

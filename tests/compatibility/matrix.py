@@ -8,6 +8,7 @@ import tempfile
 
 import acceptance
 import brief
+import changes
 import onboarding
 import readiness
 import release
@@ -24,6 +25,7 @@ def offline(root):
     acceptance.cases(root, SCRIPTS / "acceptance.py")
     release.cases(root, SCRIPTS / "release.py")
     learn.cases(root, SCRIPTS / "learn.py")
+    changes.exercise(root)
     onboarding.exercise(root / "books")
     brief.cases(root, SCRIPTS / "brief.py")
     readiness.cases(root, SCRIPTS / "readiness.py")
