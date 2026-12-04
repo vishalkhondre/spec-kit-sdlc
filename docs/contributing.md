@@ -22,7 +22,7 @@ Open the local address printed by MkDocs. Edit Markdown in `docs/` and update `m
 1. Update the relevant guide in the same PR as the change. Run the documented example, including a failure case. If no documentation changes are needed, explain why.
 2. For user-facing changes, add an entry under **Unreleased** in the [changelog](changelog.md). Link the issue or PR. Include migration steps for changes that require user action.
 3. Run the [project quality checks](quality.md), strict build, documentation tests and relevant compatibility checks. Record actual results, remaining limits and rollback steps.
-4. Review the diff against the issue. Check the published page and relevant links after merge.
+4. Use a [fresh review](engineering.md) to check the diff against the issue. Check the published page and relevant links after merge.
 
 ## Publishing a release
 

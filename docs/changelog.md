@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Review an existing feature](engineering.md) with optional decision, implementation and review skills and check the reported evidence. [Issue #18](https://github.com/vishalkhondre/spec-kit-sdlc/issues/18)
 - [Check committed Python and JSON files](quality.md) in CI and distinguish violations, unavailable tools and reviewed exceptions. [Issue #17](https://github.com/vishalkhondre/spec-kit-sdlc/issues/17)
 - [Check bugfix and documentation scope](small-changes.md) against the reviewed commits and retain reproduction evidence. [Issue #16](https://github.com/vishalkhondre/spec-kit-sdlc/issues/16)
 - [Record production checks and follow-up actions](outcomes.md) without overwriting the brief or previous observations. [Issue #15](https://github.com/vishalkhondre/spec-kit-sdlc/issues/15)

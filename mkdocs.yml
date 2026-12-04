@@ -59,5 +59,6 @@ nav:
   - Architecture: architecture.md
   - Roadmap: roadmap.md
   - Quality checks: quality.md
+  - Engineering review: engineering.md
   - Contributing: contributing.md
   - Changelog: changelog.md
