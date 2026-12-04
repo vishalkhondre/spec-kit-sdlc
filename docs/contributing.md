@@ -15,7 +15,21 @@ python tests/docs.py
 python -m mkdocs serve
 ```
 
-Open the local address printed by MkDocs. Edit Markdown in `docs/` and update `mkdocs.yml` when adding navigation entries. Generated HTML stays out of the source branch.
+Open the local address printed by `python -m mkdocs serve`. Edit the Markdown files in `docs/`. To add a page to the menu, list it in `mkdocs.yml`. Commit your Markdown and configuration changes. Leave the generated HTML in `site/` out of the commit.
+
+## Review the writing
+
+Start with the question a colleague would ask. If they want to know why a check failed, give them the reason and the next safe step before explaining how the check works.
+
+| Where | Before | After |
+| --- | --- | --- |
+| Overview | The toolkit enables traceability across delivery stages. | You can check whether QA approved the build you plan to release. |
+| Procedure | Ensure the necessary evidence is available. | Get the build’s SHA-256 digest from your build system. Ask QA for the approval record. |
+| Error | Artifact validation failed. | `digest_mismatch` means the build you plan to release differs from the one in the QA record. Leave that record unchanged. Send QA the candidate digest and request a test for that build. |
+
+A digest is a value calculated from a file’s contents. If the file changes, its digest changes. Introduce a term like this where readers first need it. Keep the command, field name and error text exact so they can compare the page with their terminal.
+
+Read the passage aloud. Cut introductions that repeat the heading and closing lines that repeat the answer. Check each claim against the command output or the source record. Ask someone to explain what they would do next and what could go wrong if they skipped it. If they have to guess, revise that step. A writing score cannot answer those questions.
 
 ## Before requesting review
 
