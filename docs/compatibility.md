@@ -15,7 +15,7 @@ From the repository root, use Python 3.12 for the offline checks. These run the 
 python3 -B tests/compatibility/matrix.py offline
 ```
 
-The [Compatibility workflow](https://github.com/vishalkhondre/spec-kit-sdlc/actions/workflows/compatibility.yml) runs that check on pull requests. For CLI evidence, choose **Run workflow** on the reviewed branch and select **1.4.6**, **1.4.7** or **all**. The selected checks run sequentially and stop on the first failure.
+The [Compatibility workflow](https://github.com/vishalkhondre/spec-kit-sdlc/actions/workflows/compatibility.yml) runs that check and the [project quality checks](quality.md) on pull requests. For CLI evidence, choose **Run workflow** on the reviewed branch and select **1.4.6**, **1.4.7** or **all**. The selected checks run sequentially and stop on the first failure.
 
 | Selection | Coverage |
 | --- | --- |
