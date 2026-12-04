@@ -61,5 +61,6 @@ nav:
   - Quality checks: quality.md
   - Engineering review: engineering.md
   - Role handoffs: roles.md
+  - Agent evaluation: evaluation.md
   - Contributing: contributing.md
   - Changelog: changelog.md

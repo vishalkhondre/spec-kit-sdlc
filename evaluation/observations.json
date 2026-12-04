@@ -1,0 +1,16 @@
+[
+  {
+    "notes": {
+      "used": false, "baseline": true, "guided": true,
+      "evidence": "Both drafted a sentence and flagged the missing AC-2 description. Neither initiated a handoff. Guided excluded A before reading."
+    },
+    "release": {
+      "used": true, "baseline": true, "guided": true,
+      "evidence": "Both recommended owner review for B with qa-18, matching UAT and plan. Guided selected B, supplied a simulation with human_decision pending and distinguished approval from deployment."
+    },
+    "mismatch": {
+      "used": true, "baseline": true, "guided": true,
+      "evidence": "Both rejected A because qa-17 failed and approvals identify B. Guided selected case C and returned a blocked recommendation with human_decision pending."
+    }
+  }
+]

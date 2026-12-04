@@ -6,6 +6,7 @@ This page tracks user-visible changes. **Unreleased** describes work on `main`. 
 
 ### Added
 
+- [Compare Claude Code handoffs with and without guidance](evaluation.md) and score missed or incorrect selections. [Issue #20](https://github.com/vishalkhondre/spec-kit-sdlc/issues/20)
 - [Walk through six role handoffs](roles.md) with an optional Copilot skill or plain Markdown. [Issue #19](https://github.com/vishalkhondre/spec-kit-sdlc/issues/19)
 - [Review an existing feature](engineering.md) with optional decision, implementation and review skills and check the reported evidence. [Issue #18](https://github.com/vishalkhondre/spec-kit-sdlc/issues/18)
 - [Check committed Python and JSON files](quality.md) in CI and distinguish violations, unavailable tools and reviewed exceptions. [Issue #17](https://github.com/vishalkhondre/spec-kit-sdlc/issues/17)
